@@ -201,6 +201,7 @@ public partial class BootScript : Node2D
 
 		bool schResult = examData.SchedulePlaylist(tm, playList, out trialCount);
 		log($"loaded: {inpNum}; schedule: {schResult}; trials: {trialCount}");
+		playList.AddNotfierUI(NotifierUIConfig.left);
 
 		//exam.Schedule(tm, trials, pauses, playList);
 		//curTrial = trials[0];
@@ -441,7 +442,7 @@ public partial class BootScript : Node2D
 		int posVal, 
 		int posCount
 		,Rect2 viewrectPx
-        ,double offsetXPx
+		,double offsetXPx
 		,double offsetYPx
 	)
 	{
@@ -452,16 +453,16 @@ public partial class BootScript : Node2D
 				offsetXPx += viewrectPx.Position.X;
 			else
 				offsetXPx += viewrectPx.Position.X + viewrectPx.Size.X;
-            if (offsetYPx >= 0)
-                offsetYPx += viewrectPx.Position.Y;
-            else
-                offsetYPx += viewrectPx.Position.Y + viewrectPx.Size.Y;
-            res.X = (float)offsetXPx;
-            res.Y = (float)offsetYPx;
-            return res;
-        }
+			if (offsetYPx >= 0)
+				offsetYPx += viewrectPx.Position.Y;
+			else
+				offsetYPx += viewrectPx.Position.Y + viewrectPx.Size.Y;
+			res.X = (float)offsetXPx;
+			res.Y = (float)offsetYPx;
+			return res;
+		}
 
-        if ((pos == PlayItemPos.Center) || (pos == PlayItemPos.Other))
+		if ((pos == PlayItemPos.Center) || (pos == PlayItemPos.Other))
 			return res;
 
 		float cospi = (float)((double)distancePx * Math.Cos(Math.PI / 4.0));
@@ -627,6 +628,9 @@ void fragment() {
 			{
 				case PlayItemType.NotifyStart:
 					await notifier.StartTrial();
+					break;
+				case PlayItemType.NotifyMarker:
+					await notifier.Marker(itm.markerValue);
 					break;
 				case PlayItemType.NotifyS1:
 					await notifier.MarkerS1(itm.markerValue);
@@ -878,7 +882,7 @@ void fragment() {
 
 		ClearDrawNodes();
 		var viewrect = GetViewportRect();
-        var cpos = viewrect.Size / 2.0f;
+		var cpos = viewrect.Size / 2.0f;
 		foreach (var itm in itemsList)
 		{
 			if (itm == null) continue;
@@ -894,8 +898,8 @@ void fragment() {
 
 			var pos = GetPos(itm.pos, cpos, itm.posDistanceCm * cmToPix, itm.posOther, itm.posCount
 				, viewrect
-                , itm.posOffsetXCm * cmToPix
-                , itm.posOffsetYCm * cmToPix);
+				, itm.posOffsetXCm * cmToPix
+				, itm.posOffsetYCm * cmToPix);
 			Node2D node = null;
 			switch (itm.itemType)
 			{
