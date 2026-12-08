@@ -21,6 +21,8 @@ namespace WMAData
         public double lineWidthCm;
         public int posOther;
         public int posCount;
+        public double posOffsetXCm;
+        public double posOffsetYCm;
 
         public int imageId; // used only for ImageById
         public string imageName; // used only by ImageByName
@@ -69,6 +71,15 @@ namespace WMAData
         Center,
         NE, NW, SE, SW, 
         OneOfCount, // the position is defined by N out of Count. Where N=0 is NE position.
+
+
+        // posOffsetXCm, posOffsetYCm are used
+        // if posOffsetXCm >= 0 then it's offset from the left side towards the center
+        // if posOffsetXCm <  0 then it's offset from the right side towards the center
+        // if posOffsetYCm >= 0 then it's offset from the top towards the center
+        // if posOffsetYCm <  0 then it's offset from the bottom towards the center
+        CornerOffset,  
+
         Other,
     }
 
