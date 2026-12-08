@@ -32,6 +32,7 @@ namespace WMAFiles
 
         // transition effect in miliseconds?
         public int Next_ISI; // S1_S2_ISI, etc. Also "Response_Time_after_S4"
+        public int Next_ISI_Marker; // S1_S2_Marker
 
         // ShapePos is not used in S1
         public int ShapePos1_NW; // see SHAPE_ constants (only used for S2)
