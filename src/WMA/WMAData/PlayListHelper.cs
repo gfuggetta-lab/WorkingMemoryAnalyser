@@ -337,5 +337,37 @@ namespace WMAData
             return pt;
         }
 
+
+        public static void AddNotfierUI(this PlayList list, NotifierUIConfig defNotify)
+        {
+            PlayList notifiers = new PlayList();
+            foreach (var itm in list.items)
+            {
+                if (itm.markerValue == 0) 
+                    continue;
+                var box = notifiers.AddBar(defNotify.sizeCm, defNotify.sizeCm, 0, ColorFloat.White, itm.startMs, 30);
+                box.pos = PlayItemPos.CornerOffset;
+                box.posOffsetXCm = defNotify.offsetXCm;
+                box.posOffsetYCm = defNotify.offsetYCm;
+                box.cond = itm.cond;
+            }
+            list.items.AddRange(notifiers.items);
+            list.Sort();
+        }
+
+        public static PlayItem SetMarker(this PlayItem item, int marker)
+        {
+            if (item == null)
+                return item;
+            item.markerValue = marker;
+            return item;
+        }
+        public static PlayItem SetLogMessage(this PlayItem item, string message)
+        {
+            if (item == null)
+                return item;
+            item.logMessage = message;
+            return item;
+        }
     }
 }

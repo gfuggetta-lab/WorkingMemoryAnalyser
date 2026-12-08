@@ -281,7 +281,8 @@ namespace WMAFiles
         private void ScheduleS1_Focus(TrialOrder tr, PlayList dst, ref double ofsTime)
         {
             double duration = tr.S1.Duration;
-            dst.StartSection("S1", ofsTime, duration);
+            dst.StartSection("S1", ofsTime, duration)
+                .SetMarker(tr.S1.Marker);
 
             var clr = GetShapeColor(tr.S1.Color);
             //var c = dst.AddCircle(Image_size_CM, Fixation_colour, ofsTime, duration);
@@ -323,7 +324,9 @@ namespace WMAFiles
         private void ScheduleS1_S2(TrialOrder tr, PlayList dst, ref double ofsTime)
         {
             double duration = tr.S1.Next_ISI;
-            dst.StartSection("S1>S2", ofsTime, duration);
+            dst.StartSection("S1>S2", ofsTime, duration)
+                .SetMarker(tr.S1.Next_ISI_Marker);
+
             ScheduleFixationDot(dst, ofsTime, duration);
             SchedulePlaceholders4(dst, ofsTime, duration);
             ofsTime += duration;
@@ -332,7 +335,8 @@ namespace WMAFiles
         private void ScheduleS2_Info(TrialOrder tr, PlayList dst, ref double ofsTime)
         {
             double duration = tr.S2.Duration;
-            dst.StartSection("S2", ofsTime, duration);
+            dst.StartSection("S2", ofsTime, duration)
+                .SetMarker(tr.S2.Marker);
             var half = s2_sample_diameter_cm / 2;
 
             // draw S2 cues
@@ -359,7 +363,8 @@ namespace WMAFiles
         {
             double duration = tr.S2.Next_ISI;
 
-            dst.StartSection("S2>S3", ofsTime, duration);
+            dst.StartSection("S2>S3", ofsTime, duration)
+                .SetMarker(tr.S2.Next_ISI_Marker);
             ScheduleFixationDot(dst, ofsTime, duration);
             SchedulePlaceholders4(dst, ofsTime, duration);
 
@@ -370,7 +375,8 @@ namespace WMAFiles
         {
             double duration = tr.S3.Duration;
 
-            dst.StartSection("S3", ofsTime, duration);
+            dst.StartSection("S3", ofsTime, duration)
+                .SetMarker(tr.S3.Marker);
 
             // The TMS onset frame is specified relative to S3
             // If s3 is not shown then there is no TMS photodiode patch.
@@ -416,7 +422,8 @@ namespace WMAFiles
         private void ScheduleS3_S4(TrialOrder tr, PlayList dst, ref double ofsTime)
         {
             double duration = tr.S3.Next_ISI;
-            dst.StartSection("S3>S4", ofsTime, duration);
+            dst.StartSection("S3>S4", ofsTime, duration)
+                .SetMarker(tr.S3.Next_ISI_Marker);
             ScheduleFixationDot(dst, ofsTime, duration);
             SchedulePlaceholders4(dst, ofsTime, duration);
             ofsTime += duration;
@@ -425,8 +432,9 @@ namespace WMAFiles
         private void ScheduleS4_Target(TrialOrder tr, PlayList dst, ref double ofsTime)
         {
             double duration = tr.S4.Duration;
-            dst.StartSection("S4", ofsTime, duration);
-            
+            dst.StartSection("S4", ofsTime, duration)
+                .SetMarker(tr.S4.Marker);
+
             // the response can be given as soon as S4 is shown
             dst.ReadResponse(ofsTime, duration + tr.S4.Next_ISI);
 
@@ -467,7 +475,8 @@ namespace WMAFiles
         private void Schedule_Response(TrialOrder tr, PlayList dst, ref double ofsTime)
         {
             double duration = tr.S4.Next_ISI; // Response_Time_after_S4
-            dst.StartSection("RSP", ofsTime, duration);
+            dst.StartSection("RSP", ofsTime, duration)
+                .SetMarker(tr.S4.Next_ISI_Marker); // todo: is it correct? is SPR marker elsewhere?
 
             ScheduleFixationDot(dst, ofsTime, duration);
             SchedulePlaceholders4(dst, ofsTime, duration);
@@ -569,9 +578,6 @@ namespace WMAFiles
             if (show_s1)
             {
                 ScheduleS1_Focus(tr, dst, ref ofsTime);
-                
-                dst.AddNotify(ofsTime, PlayItemType.NotifyS2, tr.S2.Marker);
-
                 ScheduleS1_S2(tr, dst, ref ofsTime);
             }
 
@@ -583,9 +589,6 @@ namespace WMAFiles
             if (show_s2)
             {
                 ScheduleS2_Info(tr, dst, ref ofsTime);
-
-                dst.AddNotify(ofsTime, PlayItemType.NotifyS3, tr.S3.Marker);
-
                 ScheduleS2_S3(tr, dst, ref ofsTime);
             }
 
@@ -599,9 +602,6 @@ namespace WMAFiles
             if (show_s3)
             {
                 ScheduleS3_Distract(tr, dst, trialOfs, ref ofsTime);
-
-                dst.AddNotify(ofsTime, PlayItemType.NotifyS4, tr.S4.Marker);
-
                 ScheduleS3_S4(tr, dst, ref ofsTime);
             }
 
@@ -627,8 +627,6 @@ namespace WMAFiles
             {
 
                 var tr = trials[i];
-                // S1 marker is scheduled before the pause
-                dst.AddNotify(ofsTime, PlayItemType.NotifyS1, tr.S1.Marker);
 
                 while ((pidx < pauseSorted.Count) &&(pauseSorted[pidx].trial_no <= trNum))
                 {
@@ -799,8 +797,6 @@ namespace WMAFiles
             {
 
                 var tr = trials[i];
-                // S1 marker is scheduled before the pause
-                dst.AddNotify(ofsTime, PlayItemType.NotifyS1, tr.S1.Marker);
 
                 while ((pidx < pauseSorted.Count) && (pauseSorted[pidx].trial_no <= trNum))
                 {

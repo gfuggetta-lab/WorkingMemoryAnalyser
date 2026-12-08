@@ -63,6 +63,9 @@ namespace WMAData
         // if the list is not assigned, then the in-code determination is used
         // assigned at the time of .ReadReponse.
         public string[] correctKeys;
+
+        // the message to be logged
+        public string logMessage;
     }
 
     public enum PlayItemPos
@@ -115,6 +118,7 @@ namespace WMAData
         NotifyS2,
         NotifyS3,
         NotifyS4,
+        NotifyMarker,
         NotifyFeedbackCorrect,
         NotifyFeedbackIncorrect,
     }
