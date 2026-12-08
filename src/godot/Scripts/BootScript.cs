@@ -434,20 +434,44 @@ public partial class BootScript : Node2D
 		await NotifyAsync(trigAndOff);
 	}
 
-	public static Vector2 GetPos(PlayItemPos pos, Vector2 center, double distance, int posVal, int posCount)
+	public static Vector2 GetPos(
+		PlayItemPos pos, 
+		Vector2 centerPx, 
+		double distancePx, 
+		int posVal, 
+		int posCount
+		,Rect2 viewrectPx
+        ,double offsetXPx
+		,double offsetYPx
+	)
 	{
-		Vector2 res = center;
-		if ((pos == PlayItemPos.Center) || (pos == PlayItemPos.Other))
+		Vector2 res = centerPx;
+		if (pos == PlayItemPos.CornerOffset)
+		{
+			if (offsetXPx >= 0)
+				offsetXPx += viewrectPx.Position.X;
+			else
+				offsetXPx += viewrectPx.Position.X + viewrectPx.Size.X;
+            if (offsetYPx >= 0)
+                offsetYPx += viewrectPx.Position.Y;
+            else
+                offsetYPx += viewrectPx.Position.Y + viewrectPx.Size.Y;
+            res.X = (float)offsetXPx;
+            res.Y = (float)offsetYPx;
+            return res;
+        }
+
+        if ((pos == PlayItemPos.Center) || (pos == PlayItemPos.Other))
 			return res;
 
-		float cospi = (float)((double)distance * Math.Cos(Math.PI / 4.0));
-		float sinpi = (float)((double)distance * Math.Sin(Math.PI / 4.0));
+		float cospi = (float)((double)distancePx * Math.Cos(Math.PI / 4.0));
+		float sinpi = (float)((double)distancePx * Math.Sin(Math.PI / 4.0));
 		switch (pos)
 		{
 			case PlayItemPos.OneOfCount:
 				double diff = (double)posVal * (Math.PI * 2 / (double)posCount);
-				res.X -= (float)((double)distance * Math.Cos(Math.PI / 4.0 + diff));
-				res.Y -= (float)((double)distance * Math.Sin(Math.PI / 4.0 + diff));
+				res.X -= (float)((double)distancePx * Math.Cos(Math.PI / 4.0 + diff));
+				res.Y -= (float)((double)distancePx * Math.Sin(Math.PI / 4.0 + diff));
 				break;
 			case PlayItemPos.NW:
 				res.X -= cospi;
@@ -853,7 +877,8 @@ void fragment() {
 			return;
 
 		ClearDrawNodes();
-		var cpos = GetViewportRect().Size / 2.0f;
+		var viewrect = GetViewportRect();
+        var cpos = viewrect.Size / 2.0f;
 		foreach (var itm in itemsList)
 		{
 			if (itm == null) continue;
@@ -867,7 +892,10 @@ void fragment() {
 				}
 			}
 
-			var pos = GetPos(itm.pos, cpos, itm.posDistanceCm * cmToPix, itm.posOther, itm.posCount);
+			var pos = GetPos(itm.pos, cpos, itm.posDistanceCm * cmToPix, itm.posOther, itm.posCount
+				, viewrect
+                , itm.posOffsetXCm * cmToPix
+                , itm.posOffsetYCm * cmToPix);
 			Node2D node = null;
 			switch (itm.itemType)
 			{
