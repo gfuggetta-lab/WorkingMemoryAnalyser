@@ -7,15 +7,17 @@ using WMAData;
 
 namespace LufaUSB
 {
-    public class LufaNotifier : IAsyncExperimentNotifier, IDisposable
+    public class LufaNotifier : IAsyncExperimentNotifier, IAsyncTestConn, IDisposable
     {
+        public const int TimeOutMs = 5;
+
         BlockSerialAsync serial;
 
         public Action<string> Logger;
 
         public bool logResponse = false;
-        public string dead_time_photodiode_ms;
-        public string dead_time_button_ms;
+        public string dead_time_photodiode_ms = "100";
+        public string dead_time_button_ms = "100";
         public int PhotodiodeInput = 0;  //input bit number of photodiode
 
         public virtual void Dispose()
@@ -38,7 +40,7 @@ namespace LufaUSB
             serial = new BlockSerialAsync(sp, System.Text.Encoding.ASCII, true);
         }
 
-        private async Task write(string s, CancellationToken cancel, int timeoutMs = 5)
+        private async Task write(string s, CancellationToken cancel, int timeoutMs = TimeOutMs)
         {
             await serial.SendString($"{s}", cancel);
             if (logResponse)
@@ -60,6 +62,12 @@ namespace LufaUSB
             await write($"D I 1 {dead_time_photodiode_ms}", cancel);
             await write($"D I 2 {dead_time_button_ms}", cancel);
             await write($"D I 3 {dead_time_button_ms}", cancel);
+        }
+
+        public async Task Marker(int marker, CancellationToken cancel)
+        {
+            await write($"M 1 I {PhotodiodeInput} 0 P {marker}", cancel);
+            await write($"M 1 I {PhotodiodeInput} 0 O 0 0 1 5", cancel);
         }
         public async Task MarkerS1(int marker, CancellationToken cancel)
         {
@@ -94,9 +102,9 @@ namespace LufaUSB
         public async Task MarkerS3(int marker, CancellationToken cancel)
         {
             // one-shot mapping. Photodiode, falling edge -> Parallel port s1_marker
-            await write("M 1 I {PhotodiodeInput} 0 P {marker}", cancel);
+            await write($"M 1 I {PhotodiodeInput} 0 P {marker}", cancel);
             // one-shot mapping. Photodiode, falling edge -> Digital output 0, 5ms
-            await write("M 1 I {PhotodiodeInput} 0 O 0 0 1 5", cancel);
+            await write($"M 1 I {PhotodiodeInput} 0 O 0 0 1 5", cancel);
         }
         public async Task MarkerS4(int marker, CancellationToken cancel)
         {
@@ -159,5 +167,12 @@ namespace LufaUSB
                 await write($"M 1 I {PhotodiodeInput} 0 O 0 0 32 5", cancel);
             }
         }
+
+        public async Task Ping(CancellationToken cancel)
+        {
+            await write("X", cancel);
+        }
+
     }
 }
+
