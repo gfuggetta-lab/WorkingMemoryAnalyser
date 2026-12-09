@@ -158,11 +158,11 @@ public partial class BootScript : Node2D
 			sectionInfo.ZIndex = 1000;
 
 		string cfgFileName = GetConfigFileName();
-		GD.Print($"Loading config file: {cfgFileName}");
+		log($"Loading config file: {cfgFileName}");
 		examData = await GetExpirmentData(cfgFileName);
 		if (examData == null)
 		{
-			GD.Print($"Failed to load an experiment from: {cfgFileName}");
+			log($"Failed to load an experiment from: {cfgFileName}");
 			return;
 		}
 
@@ -296,7 +296,7 @@ public partial class BootScript : Node2D
 					continue;
 				}
 				var _tex = ImageTexture.CreateFromImage(img);
-				GD.Print($"loaded: {Path.GetFileName(bmpFn)}");
+				log($"loaded: {Path.GetFileName(bmpFn)}");
 				texs[nm] = _tex;
 
 				string f = Path.GetFileName(bmpFn);
@@ -353,17 +353,17 @@ public partial class BootScript : Node2D
 
 		string audDir = Path.Combine(expDir, "Stimulus sounds");
 		exam.GetPreloadSounds(resNames);
-		GD.Print($"sounds: {resNames.Count}");
+		log($"sounds: {resNames.Count}");
 		foreach (var fn in resNames)
 		{
 			if (string.IsNullOrWhiteSpace(fn))
 				continue;
 			
-			GD.Print($"preloading: {fn}");
+			log($"preloading: {fn}");
 			string audFn = Path.Combine(audDir, fn);
 			if (!File.Exists(audFn))
 			{
-				GD.Print($"file doesn't exist: {audFn}");
+				log($"file doesn't exist: {audFn}");
 				continue;
 			}
 			var wav = AudioStreamWav.LoadFromFile(audFn);
@@ -525,7 +525,7 @@ void fragment() {
 	{
 		if ((itm.fontName == null) ||!fonts.TryGetValue(itm.fontName, out var fnt))
 		{
-			GD.Print($"Font not found: {itm.fontName}; '{itm.text}'");
+			log($"Font not found: {itm.fontName}; '{itm.text}'");
 			return null;
 		}
 		int fontSize = itm.fontSizePx;
@@ -534,7 +534,7 @@ void fragment() {
 		float descent = fnt.GetDescent(fontSize);
 		Vector2 textPos = new Vector2(-size.X / 2.0f, (ascent - descent) / 2.0f);
 
-		GD.Print($"text color: {itm.color}");
+		log($"text color: {itm.color}");
 		return new TextStimulusNode
 		{
 			Name = "TextStimulus",
@@ -1007,11 +1007,11 @@ void fragment() {
 	{
 		if (string.IsNullOrWhiteSpace(keysCsv))
 		{
-			GD.Print("no configuration level keys. Using per trial keys");
+			log("no configuration level keys. Using per trial keys");
 			return;
 		}
 
-		GD.Print($"keys: '{keysCsv}'");
+		log($"keys: '{keysCsv}'");
 		string[] parts = keysCsv.Split(',');
 		for (int i = 0; i < parts.Length; i++)
 			parts[i] = parts[i].Trim();
@@ -1019,13 +1019,13 @@ void fragment() {
 		if (parts.Length > 0)
 		{
 			if (!AddPhysicalKeyToAction(LeftResponse, parts[0]))
-				GD.Print($"failed to map: '{parts[0]}'");
+				log($"failed to map: '{parts[0]}'");
 		}
 
 		if (parts.Length > 1)
 		{
 			if (!AddPhysicalKeyToAction(RightResponse, parts[1]))
-				GD.Print($"failed to map: '{parts[1]}'");
+				log($"failed to map: '{parts[1]}'");
 		}
 	}
 
@@ -1086,10 +1086,10 @@ void fragment() {
 		if (!TryGetInputName(ev, out var inputName))
 			return;
 
-		GD.Print($"Trial key: '{inputName}'");
+		log($"Trial key: '{inputName}'");
 		if (!pendingKeys.IsResponse(inputName))
 		{
-			GD.Print("unexpected key");
+			log("unexpected key");
 			return;
 		}
 
