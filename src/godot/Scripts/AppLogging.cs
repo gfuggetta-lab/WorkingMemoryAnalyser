@@ -29,7 +29,7 @@ namespace godot.Scripts
             var file = new FileTarget("logFile")
             {
                 FileName = Path.Combine(logDirectory, "wma-${shortdate}.log"),
-                Layout = "${longdate}|${level:uppercase=true}|${logger}|${message}${onexception:inner=${newline}${exception:format=tostring}}",
+                Layout = "${longdate}|${level:uppercase=true}|${message}${onexception:inner=${newline}${exception:format=tostring}}",
                 KeepFileOpen = true
             };
             var asyncFile = new AsyncTargetWrapper(file)

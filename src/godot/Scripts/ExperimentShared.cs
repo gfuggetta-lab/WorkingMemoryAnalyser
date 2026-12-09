@@ -1,7 +1,7 @@
 using Godot;
 using WMAData;
 using godot.Scripts;
-using NLog;
+using Microsoft.Extensions.Logging;
 
 public partial class ExperimentShared : Node
 {
@@ -20,15 +20,25 @@ public partial class ExperimentShared : Node
     // the flag would be false, if launched some scene via Godot editor
     public static bool IsInitialized = false;
 
+    private static ILogger logger;
+
+    private static void logToLogger(string msg)
+    {
+        logger.LogInformation(msg);
+    }
+
     public override void _EnterTree()
     {
         AppLogging.Configure(ProjectSettings.GlobalizePath("user://logs"));
-        LogManager.GetLogger(nameof(ExperimentShared)).Info("Application started.");
+        logger = AppLogging.CreateLogger("wma");
+        godot.WMAUtils.SetLogMethod(logToLogger);
+        logger.LogInformation("----------------------------------------------------------------------");
+        logger.LogInformation("Application started.");
     }
 
     public override void _ExitTree()
     {
-        LogManager.GetLogger(nameof(ExperimentShared)).Info("Application stopped.");
+        logger.LogInformation("Application stopped.");
         AppLogging.Shutdown();
     }
 

@@ -124,10 +124,27 @@ namespace godot
 			};
 		}
 
-		public static void log(string message)
+		private static Action<string> logMethod;
+
+		private static void LogGodot(string message)
 		{
 			var stamp = DateTime.Now.ToString("HH:mm:ss.fff");
 			GD.Print($"{stamp}: {message}");
+		}
+
+		public static void SetLogMethod(Action<string> logCall)
+		{
+			if (logCall == null)
+				logMethod = LogGodot;
+			else 
+				logMethod = logCall;
+		}
+
+
+
+		public static void log(string message)
+		{
+			logMethod(message);
 		}
 
 		public static bool AddPhysicalKeyToAction(string actionName, string keyText)
@@ -178,27 +195,27 @@ namespace godot
 			return false;
 		}
 
-        public static bool IsVideoExtension(string ext)
-        {
-            return string.Compare(ext, ".ogv", true) == 0;
-        }
+		public static bool IsVideoExtension(string ext)
+		{
+			return string.Compare(ext, ".ogv", true) == 0;
+		}
 
-        public static VideoStream PreloadVideo(string fileName)
-        {
-            try
-            {
-                var video = new VideoStreamTheora
-                {
-                    File = fileName
-                };
-                log($"loaded video: {Path.GetFileName(fileName)}");
-                return video;
-            }
-            catch (Exception x)
-            {
-                log($"loading video from {fileName} failed: {x.Message}");
-                return null;
-            }
-        }
-    }
+		public static VideoStream PreloadVideo(string fileName)
+		{
+			try
+			{
+				var video = new VideoStreamTheora
+				{
+					File = fileName
+				};
+				log($"loaded video: {Path.GetFileName(fileName)}");
+				return video;
+			}
+			catch (Exception x)
+			{
+				log($"loading video from {fileName} failed: {x.Message}");
+				return null;
+			}
+		}
+	}
 }
