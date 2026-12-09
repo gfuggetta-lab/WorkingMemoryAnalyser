@@ -110,7 +110,7 @@ public partial class BootScript : Node2D
 
 	private IAsyncExperimentNotifier PrepareNotifier()
 	{
-		return new NothingNotifier();
+		return new LoggingNotifier();
 	}
 
 	public static IExperimentReader[] readers = new IExperimentReader[]
