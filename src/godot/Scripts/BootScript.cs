@@ -322,23 +322,7 @@ public partial class BootScript : Node2D
 	}
 
 
-	private VideoStream PreloadVideo(string fileName)
-	{
-		try
-		{
-			var video = new VideoStreamTheora
-			{
-				File = fileName
-			};
-			log($"loaded video: {Path.GetFileName(fileName)}");
-			return video;
-		}
-		catch (Exception x)
-		{
-			log($"loading video from {fileName} failed: {x.Message}");
-			return null;
-		}
-	}
+	
 
 	private void Preload(IExperimentData exam, string expDir)
 	{
