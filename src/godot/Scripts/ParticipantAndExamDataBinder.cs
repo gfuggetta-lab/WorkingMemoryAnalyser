@@ -51,10 +51,12 @@ public partial class ParticipantAndExamDataBinder : Control
 			selectExperimentButton.Pressed += OpenSelectExperimentDialog;
 
 		if (experimentDirectoryDialog != null)
+		{
 			experimentDirectoryDialog.FileSelected += OnExperimentFileSelected;
-
-		if (experimentDirectoryDialog != null)
 			experimentDirectoryDialog.DirSelected += OnExperimentDirectorySelected;
+			experimentDirectoryDialog.Canceled += OnFileDialogCanceled;
+
+		}
 
 		if (aboutButton != null)
 			aboutButton.Pressed += ShowAboutDialog;
@@ -179,7 +181,13 @@ public partial class ParticipantAndExamDataBinder : Control
 		if (experimentDirectoryDialog == null)
 			return;
 
+		selectExperimentButton.Disabled = true;
 		experimentDirectoryDialog.PopupCenteredRatio(0.8f);
+	}
+
+	private void OnFileDialogCanceled()
+	{
+		selectExperimentButton.Disabled = false;
 	}
 
 	private async void OnExperimentFileSelected(string filename)
@@ -229,43 +237,52 @@ public partial class ParticipantAndExamDataBinder : Control
 		}
 		catch
 		{
-			return;
+		}
+		finally
+		{
+			OnFileDialogCanceled();
 		}
 	}
 	private void OnExperimentDirectorySelected(string directory)
 	{
 		ExperimentShared.SourcePath = directory;
-
-		var overviewPath = Path.Combine(directory, "Overview.txt");
-		if (!File.Exists(overviewPath))
+		try
 		{
-			GD.PushWarning($"Overview.txt was not found in selected experiment directory: {directory}");
-			return;
-		}
-
-		if (overviewText != null)
-			overviewText.Text = File.ReadAllText(overviewPath);
-
-		if (trialNumber != null)
-		{
-
-			trialNumber.Visible = true;
-
-			// todo: store and restore the previously selected value
-			trialNumber.Clear();
-			trialNumber.AddItem("Random", 0);
-			var list = InputDataReader.GetTrialNumberFilesFromExperimentDir(ExperimentShared.SourcePath);
-
-			foreach(var i in list)
+			var overviewPath = Path.Combine(directory, "Overview.txt");
+			if (!File.Exists(overviewPath))
 			{
-				if (i == 0) continue; // do not override "Random" 
-				trialNumber.AddItem(i.ToString(), i);
+				GD.PushWarning($"Overview.txt was not found in selected experiment directory: {directory}");
+				return;
 			}
-			trialNumber.Selected = 0;
-			ExperimentShared.data.TrialOrderNum = 0;
-		}
 
-		UpdateData();
+			if (overviewText != null)
+				overviewText.Text = File.ReadAllText(overviewPath);
+
+			if (trialNumber != null)
+			{
+
+				trialNumber.Visible = true;
+
+				// todo: store and restore the previously selected value
+				trialNumber.Clear();
+				trialNumber.AddItem("Random", 0);
+				var list = InputDataReader.GetTrialNumberFilesFromExperimentDir(ExperimentShared.SourcePath);
+
+				foreach (var i in list)
+				{
+					if (i == 0) continue; // do not override "Random" 
+					trialNumber.AddItem(i.ToString(), i);
+				}
+				trialNumber.Selected = 0;
+				ExperimentShared.data.TrialOrderNum = 0;
+			}
+
+			UpdateData();
+		}
+		finally
+		{
+			OnFileDialogCanceled();
+		}
 	}
 
 	private void ShowAboutDialog()
