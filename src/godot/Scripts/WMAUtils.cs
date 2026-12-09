@@ -1,9 +1,10 @@
+using Godot;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Godot;
 using WMAData;
 
 namespace godot
@@ -176,5 +177,28 @@ namespace godot
 			key = Key.None;
 			return false;
 		}
-	}
+
+        public static bool IsVideoExtension(string ext)
+        {
+            return string.Compare(ext, ".ogv", true) == 0;
+        }
+
+        public static VideoStream PreloadVideo(string fileName)
+        {
+            try
+            {
+                var video = new VideoStreamTheora
+                {
+                    File = fileName
+                };
+                log($"loaded video: {Path.GetFileName(fileName)}");
+                return video;
+            }
+            catch (Exception x)
+            {
+                log($"loading video from {fileName} failed: {x.Message}");
+                return null;
+            }
+        }
+    }
 }

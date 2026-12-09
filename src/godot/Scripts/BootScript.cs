@@ -321,10 +321,6 @@ public partial class BootScript : Node2D
 		}
 	}
 
-	private static bool IsVideoExtension(string ext)
-	{
-		return string.Compare(ext, ".ogv", true) == 0;
-	}
 
 	private VideoStream PreloadVideo(string fileName)
 	{
@@ -334,7 +330,7 @@ public partial class BootScript : Node2D
 			{
 				File = fileName
 			};
-			GD.Print($"loaded video: {Path.GetFileName(fileName)}");
+			log($"loaded video: {Path.GetFileName(fileName)}");
 			return video;
 		}
 		catch (Exception x)
