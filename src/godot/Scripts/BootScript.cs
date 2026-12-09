@@ -201,7 +201,7 @@ public partial class BootScript : Node2D
 
 		bool schResult = examData.SchedulePlaylist(tm, playList, out trialCount);
 		log($"loaded: {inpNum}; schedule: {schResult}; trials: {trialCount}");
-		playList.AddNotfierUI(NotifierUIConfig.left);
+		playList.AddNotfierUI(NotifierUIConfig.left, 20);
 
 		//exam.Schedule(tm, trials, pauses, playList);
 		//curTrial = trials[0];
@@ -629,7 +629,7 @@ void fragment() {
 				case PlayItemType.NotifyStart:
 					await notifier.StartTrial();
 					break;
-				case PlayItemType.NotifyMarker:
+				case PlayItemType.NotifyPrepForMarker:
 					await notifier.Marker(itm.markerValue);
 					break;
 				case PlayItemType.NotifyS1:

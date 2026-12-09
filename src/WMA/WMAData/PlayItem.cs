@@ -118,7 +118,7 @@ namespace WMAData
         NotifyS2,
         NotifyS3,
         NotifyS4,
-        NotifyMarker,
+        NotifyPrepForMarker,
         NotifyFeedbackCorrect,
         NotifyFeedbackIncorrect,
     }

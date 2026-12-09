@@ -338,7 +338,10 @@ namespace WMAData
         }
 
 
-        public static void AddNotfierUI(this PlayList list, NotifierUIConfig defNotify)
+        public static void AddNotfierUI(this PlayList list, NotifierUIConfig defNotify, 
+            // prepMs is the minimum number of miliseconds that should be used before 
+            // sending Notify
+            double prepMs)
         {
             PlayList notifiers = new PlayList();
             foreach (var itm in list.items)
@@ -349,8 +352,31 @@ namespace WMAData
                 box.pos = PlayItemPos.CornerOffset;
                 box.posOffsetXCm = defNotify.offsetXCm;
                 box.posOffsetYCm = defNotify.offsetYCm;
+                // this markerValue is only used below
+                box.markerValue = itm.markerValue;
                 box.cond = itm.cond;
             }
+            if (notifiers.items.Count == 0)
+                // nothing is using any marker?
+                return;
+
+            notifiers.Sort();
+            List<PlayItem> uis = new List<PlayItem>();
+            uis.AddRange(notifiers.items);
+
+            double prevUITime = 0;
+            for (int i = 0, p = 0; i < uis.Count - 1; i++, p++)
+            {
+                var ui = uis[i];
+                double prepTime = ui.startMs;
+                prepTime -= prepMs;
+                prepTime = Math.Max(prepTime, 0);
+                prepTime = Math.Max(prevUITime + 1, prepTime);
+                notifiers.AddNotify(prepTime, PlayItemType.NotifyPrepForMarker, ui.markerValue);
+                ui.markerValue = 0; // removing the marker value, just in case
+                prevUITime = ui.startMs;
+            }
+
             list.items.AddRange(notifiers.items);
             list.Sort();
         }
