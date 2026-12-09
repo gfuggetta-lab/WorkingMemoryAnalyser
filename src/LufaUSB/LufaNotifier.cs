@@ -64,7 +64,7 @@ namespace LufaUSB
             await write($"D I 3 {dead_time_button_ms}", cancel);
         }
 
-        public async Task Marker(int marker, CancellationToken cancel)
+        public async Task PrepForMarker(int marker, CancellationToken cancel)
         {
             await write($"M 1 I {PhotodiodeInput} 0 P {marker}", cancel);
             await write($"M 1 I {PhotodiodeInput} 0 O 0 0 1 5", cancel);

@@ -13,7 +13,7 @@ namespace WMAData
             return Task.CompletedTask;
         }
 
-        public Task Marker(int marker, CancellationToken cancel)
+        public Task PrepForMarker(int marker, CancellationToken cancel)
         {
             return Task.CompletedTask;
         }

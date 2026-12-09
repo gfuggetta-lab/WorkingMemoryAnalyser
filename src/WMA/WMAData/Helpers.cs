@@ -17,9 +17,9 @@ namespace WMAData
             return nt.StartTrial(CancellationToken.None);
         }
 
-        public static Task Marker(this IAsyncExperimentNotifier nt, int marker)
+        public static Task PrepForMarker(this IAsyncExperimentNotifier nt, int marker)
         {
-            return nt.Marker(marker, CancellationToken.None);
+            return nt.PrepForMarker(marker, CancellationToken.None);
         }
 
         public static Task MarkerS1(this IAsyncExperimentNotifier nt, int marker)

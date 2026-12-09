@@ -630,7 +630,7 @@ void fragment() {
 					await notifier.StartTrial();
 					break;
 				case PlayItemType.NotifyPrepForMarker:
-					await notifier.Marker(itm.markerValue);
+					await notifier.PrepForMarker(itm.markerValue);
 					break;
 				case PlayItemType.NotifyS1:
 					await notifier.MarkerS1(itm.markerValue);

@@ -15,7 +15,7 @@ namespace WMAData
         Task MarkerS3(int marker, CancellationToken cancel);
         Task MarkerS4(int marker, CancellationToken cancel);
         Task Feedback(bool isCorrect, CancellationToken cancel);
-        Task Marker(int marker, CancellationToken cancel);
+        Task PrepForMarker(int marker, CancellationToken cancel);
     }
 
     public interface IAsyncTestConn
