@@ -2,27 +2,44 @@ using Godot;
 
 public partial class PlusStimulusNode : Node2D
 {
-    public float LengthPx { get; set; }
-    public float WidthPx { get; set; }
-    public Color FillColor { get; set; }
+    private readonly BarStimulusNode horizontalBar;
+    private readonly BarStimulusNode verticalBar;
 
-    public override void _Draw()
+    public float LengthPx
     {
-        DrawColoredPolygon(CreateBarPoints(LengthPx, WidthPx), FillColor);
-        DrawColoredPolygon(CreateBarPoints(WidthPx, LengthPx), FillColor);
+        get => horizontalBar.LengthPx;
+        set
+        {
+            horizontalBar.LengthPx = value;
+            verticalBar.WidthPx = value;
+        }
     }
 
-    private static Vector2[] CreateBarPoints(float length, float width)
+    public float WidthPx
     {
-        float halfLength = length / 2.0f;
-        float halfWidth = width / 2.0f;
-
-        return new[]
+        get => horizontalBar.WidthPx;
+        set
         {
-            new Vector2(-halfLength, halfWidth),
-            new Vector2(-halfLength, -halfWidth),
-            new Vector2(halfLength, -halfWidth),
-            new Vector2(halfLength, halfWidth)
-        };
+            horizontalBar.WidthPx = value;
+            verticalBar.LengthPx = value;
+        }
+    }
+
+    public Color FillColor
+    {
+        get => horizontalBar.FillColor;
+        set
+        {
+            horizontalBar.FillColor = value;
+            verticalBar.FillColor = value;
+        }
+    }
+
+    public PlusStimulusNode()
+    {
+        horizontalBar = new BarStimulusNode { Name = "HorizontalBar" };
+        verticalBar = new BarStimulusNode { Name = "VerticalBar" };
+        AddChild(horizontalBar);
+        AddChild(verticalBar);
     }
 }

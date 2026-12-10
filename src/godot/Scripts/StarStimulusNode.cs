@@ -1,38 +1,58 @@
 using Godot;
 using System;
 
-public partial class StarStimulusNode : Node2D
+public partial class StarStimulusNode : MeshInstance2D
 {
-    public float OuterRadiusPx { get; set; }
-    public Color FillColor { get; set; }
+    private static readonly ArrayMesh SharedMesh = CreateStarMesh();
+    private float outerRadiusPx;
 
-    public override void _Draw()
+    public float OuterRadiusPx
     {
-        Vector2[] outer = GetCircleCoords(OuterRadiusPx, 5);
-
-        DrawTriangle(outer[2], outer[0]);
-        DrawTriangle(outer[0], outer[3]);
-        DrawTriangle(outer[1], outer[4]);
-        DrawTriangle(outer[4], outer[2]);
-        DrawTriangle(outer[3], outer[1]);
-    }
-
-    private void DrawTriangle(Vector2 p1, Vector2 p2)
-    {
-        DrawColoredPolygon(new[] { Vector2.Zero, p1, p2 }, FillColor);
-    }
-
-    private static Vector2[] GetCircleCoords(float radius, int pointCount)
-    {
-        var points = new Vector2[pointCount];
-        for (int i = 0; i < pointCount; i++)
+        get => outerRadiusPx;
+        set
         {
-            float theta = (MathF.PI * 2.0f / pointCount) * i;
-            points[i] = new Vector2(
-                radius * MathF.Sin(theta),
-                -radius * MathF.Cos(theta)
-                );
+            outerRadiusPx = value;
+            Scale = new Vector2(value, value);
         }
-        return points;
+    }
+
+    public Color FillColor
+    {
+        get => SelfModulate;
+        set => SelfModulate = value;
+    }
+
+    public StarStimulusNode()
+    {
+        Mesh = SharedMesh;
+        Scale = Vector2.Zero;
+        FillColor = default;
+    }
+
+    private static ArrayMesh CreateStarMesh()
+    {
+        // Center followed by the five outer points; preserve the original triangle order.
+        var vertices = new Vector3[6];
+        for (int i = 0; i < 5; i++)
+        {
+            float theta = (MathF.PI * 2.0f / 5) * i;
+            vertices[i + 1] = new Vector3(MathF.Sin(theta), -MathF.Cos(theta), 0);
+        }
+
+        var arrays = new Godot.Collections.Array();
+        arrays.Resize((int)Godot.Mesh.ArrayType.Max);
+        arrays[(int)Godot.Mesh.ArrayType.Vertex] = vertices;
+        arrays[(int)Godot.Mesh.ArrayType.Index] = new int[]
+        {
+            0, 3, 1,
+            0, 1, 4,
+            0, 2, 5,
+            0, 5, 3,
+            0, 4, 2
+        };
+
+        var mesh = new ArrayMesh();
+        mesh.AddSurfaceFromArrays(Godot.Mesh.PrimitiveType.Triangles, arrays);
+        return mesh;
     }
 }
