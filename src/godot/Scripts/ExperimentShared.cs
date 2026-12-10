@@ -5,6 +5,8 @@ using Microsoft.Extensions.Logging;
 
 public partial class ExperimentShared : Node
 {
+    public static ApplicationSettings Settings { get; } = new ApplicationSettings();
+
     public static ExperimentData data = null;
 
 
@@ -29,6 +31,7 @@ public partial class ExperimentShared : Node
 
     public override void _EnterTree()
     {
+        Settings.Load();
         AppLogging.Configure(ProjectSettings.GlobalizePath("user://logs"));
         logger = AppLogging.CreateLogger("wma");
         godot.WMAUtils.SetLogMethod(logToLogger);

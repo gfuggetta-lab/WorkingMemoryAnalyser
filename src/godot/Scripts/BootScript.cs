@@ -142,6 +142,11 @@ public partial class BootScript : Node2D
 	// Called when the node enters the scene tree for the first time.
 	public override async void _Ready()
 	{
+		if (screenRes != null)
+			screenRes.Visible = ExperimentShared.Settings.ShowDisplayInfo;
+		if (sectionInfo != null)
+			sectionInfo.Visible = ExperimentShared.Settings.ShowSectionInfo;
+
 		notifier = PrepareNotifier();
 
 

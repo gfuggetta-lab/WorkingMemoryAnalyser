@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Working Memory Analyser"
-run/main_scene="uid://tskq6f1usuqp"
+run/main_scene="res://startup.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="WMA"
 config/features=PackedStringArray("4.6", "C#", "GL Compatibility")
