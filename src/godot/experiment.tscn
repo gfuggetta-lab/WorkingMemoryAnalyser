@@ -4,14 +4,14 @@
 
 [node name="Node2D" type="Node2D" unique_id=851726454 node_paths=PackedStringArray("screenRes", "sectionInfo", "soundPlayer")]
 script = ExtResource("1_y6ufa")
-screenRes = NodePath("Label")
+screenRes = NodePath("DisplayInfo")
 sectionInfo = NodePath("SectionInfo")
 fileName = "C:\\FPC_Laz\\WorkingMemoryAnalyser\\Experiments library\\Modified delayed match-to-sample task with complex shapes\\Configuration.txt"
 soundPlayer = NodePath("Sounds")
 
 [node name="Sounds" type="AudioStreamPlayer2D" parent="." unique_id=1528746559]
 
-[node name="Label" type="Label" parent="." unique_id=1280975078]
+[node name="DisplayInfo" type="Label" parent="." unique_id=1280975078]
 offset_left = 32.0
 offset_top = 29.0
 offset_right = 756.0
