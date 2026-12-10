@@ -1,38 +1,48 @@
 using Godot;
-using System;
 
-public partial class BarStimulusNode : Node2D
+public partial class BarStimulusNode : MeshInstance2D
 {
-    public float LengthPx { get; set; }
-    public float WidthPx { get; set; }
-    public float Theta { get; set; }
-    public Color FillColor { get; set; }
+    // Geometry is shared; dimensions and appearance belong to each instance.
+    private static readonly QuadMesh SharedMesh = new QuadMesh { Size = Vector2.One };
+    private float lengthPx;
+    private float widthPx;
 
-    public override void _Draw()
+    public float LengthPx
     {
-        DrawColoredPolygon(CreateBarPoints(LengthPx, WidthPx, Theta), FillColor);
-    }
-
-    private static Vector2[] CreateBarPoints(float length, float width, float theta)
-    {
-        float halfLength = length / 2.0f;
-        float halfWidth = width / 2.0f;
-
-        return new[]
+        get => lengthPx;
+        set
         {
-            RotateZ(new Vector2(-halfLength, halfWidth), theta),
-            RotateZ(new Vector2(-halfLength, -halfWidth), theta),
-            RotateZ(new Vector2(halfLength, -halfWidth), theta),
-            RotateZ(new Vector2(halfLength, halfWidth), theta)
-        };
+            lengthPx = value;
+            Scale = new Vector2(lengthPx, widthPx);
+        }
     }
 
-    private static Vector2 RotateZ(Vector2 point, float theta)
+    public float WidthPx
     {
-        float cos = MathF.Cos(theta);
-        float sin = MathF.Sin(theta);
-        return new Vector2(
-            point.X * cos - point.Y * sin,
-            point.X * sin + point.Y * cos);
+        get => widthPx;
+        set
+        {
+            widthPx = value;
+            Scale = new Vector2(lengthPx, widthPx);
+        }
+    }
+
+    public float Theta
+    {
+        get => Rotation;
+        set => Rotation = value;
+    }
+
+    public Color FillColor
+    {
+        get => SelfModulate;
+        set => SelfModulate = value;
+    }
+
+    public BarStimulusNode()
+    {
+        Mesh = SharedMesh;
+        Scale = Vector2.Zero;
+        FillColor = default;
     }
 }
