@@ -12,7 +12,7 @@ using WMAExcel;
 using WMAFiles;
 //using ConfigFile = WMAFiles.ConfigFile;
 using static godot.WMAUtils;
-
+using static godot.GodotUtils;
 
 public partial class BootScript : Node2D
 {
@@ -177,7 +177,7 @@ public partial class BootScript : Node2D
 		}
 
 		string globalKeys = examData.GetKeyboardCsv();
-		AssignKeyboardEvents(globalKeys);
+		AssignKeyboardEvents(globalKeys, out examHasGlobalKeys);
 
 		TrialMonitor tm = new TrialMonitor();
 		if (screenRes != null)
@@ -539,7 +539,7 @@ void fragment() {
 		float descent = fnt.GetDescent(fontSize);
 		Vector2 textPos = new Vector2(-size.X / 2.0f, (ascent - descent) / 2.0f);
 
-		log($"text color: {itm.color}");
+		log($"text: {itm.text}; color: {itm.color}");
 		return new TextStimulusNode
 		{
 			Name = "TextStimulus",
@@ -609,6 +609,12 @@ void fragment() {
 
 		foreach (var itm in items)
 		{
+			if (itm.cond != PlayItemCond.None)
+			{
+				if (itm.cond != currentCond)
+					continue;
+			}
+
 			switch (itm.itemType)
 			{
 				case PlayItemType.NotifyStart:
@@ -670,7 +676,7 @@ void fragment() {
 				case PlayItemType.TrialStart:
 					log($"Trial start: {itm.text}");
 					currentCond = PlayItemCond.None;
-					//curTrialIdx++;
+					curTrialIdx++;
 					//if ((curTrialIdx>= 0) && (curTrialIdx < trials.Count))
 					//	curTrial = trials[curTrialIdx];
 
@@ -694,7 +700,7 @@ void fragment() {
 					break;
 				
 				case PlayItemType.SectionStart:
-					log($"start: {itm.text}");
+					log($"start: {itm.text}; duration: {itm.durationMs} ms");
 					SetCurrentSection(itm);
 					break;
 
@@ -708,7 +714,7 @@ void fragment() {
 					break;
 
 				case PlayItemType.CheckResponse:
-					log("checking response");
+					log($"checking response: {trialResponse}"); 
 					currentCond = PlayItemCond.Incorrect;
 					bool isCorr = false;
 					
@@ -721,8 +727,12 @@ void fragment() {
 							isCorr = true;
 						else if (trialResponse == ResponseButton.Incorrect)
 							isCorr = false;
-						// todo:
-						// exam.ProcessResponse(trialResponse, curTrial, out result.observedDataResponseRecord, out isCorr);
+						else if (examData is IExperimentCheckResponse chk) 
+						{
+							chk.ProcessResponse(trialResponse, curTrialIdx, out isCorr);
+						}
+							// todo:
+							// exam.ProcessResponse(trialResponse, curTrial, out result.observedDataResponseRecord, out isCorr);
 
 						result.observedDataCorrectResponseRecord = isCorr ? 1 : 0;
 						if (isCorr)
@@ -738,7 +748,7 @@ void fragment() {
 
 				case PlayItemType.WaitForMouse:
 				case PlayItemType.WaitForInput:
-					log($"waiting for input: {itm.itemType}");
+					log($"waiting for input: {itm.itemType}; duration: {itm.durationMs} ms");
 					isWaitInput++;
 					isWaitMouseOnly = itm.itemType == PlayItemType.WaitForMouse;
 					break;
@@ -1008,14 +1018,16 @@ void fragment() {
 		GetTree().Quit();
 	}
 
-	private void AssignKeyboardEvents(string keysCsv)
+	private void AssignKeyboardEvents(string keysCsv, out bool isGlobalKeys)
 	{
 		if (string.IsNullOrWhiteSpace(keysCsv))
 		{
+			isGlobalKeys = false;
 			log("no configuration level keys. Using per trial keys");
 			return;
 		}
 
+		isGlobalKeys = true;
 		log($"keys: '{keysCsv}'");
 		string[] parts = keysCsv.Split(',');
 		for (int i = 0; i < parts.Length; i++)
@@ -1075,21 +1087,33 @@ void fragment() {
 	{
 		if (ev.IsActionPressed(RightResponse))
 		{
+			log($"input: ({ToStr(ev)}) right (global) is pressed");
 			SetResponse(ResponseButton.RightButton);
 		}
 		else if (ev.IsActionPressed(LeftResponse))
 		{
+			log($"input: ({ToStr(ev)}) left (global) is pressed");
 			SetResponse(ResponseButton.LeftButton);
+		}
+		else
+		{
+			log($"input: ({ToStr(ev)}) unrecognized (global) input");
 		}
 	}
 
 	private void CheckByTrialKeys(InputEvent ev)
 	{
 		if (pendingKeys == null)
+		{
+			log($"input: no pending keys in trial. Ignoring: {ToStr(ev)}");
 			return;
+		}
 
 		if (!TryGetInputName(ev, out var inputName))
+		{
+			log($"input: no input keys in trial. Ignoring: {ToStr(ev)}");
 			return;
+		}
 
 		log($"Trial key: '{inputName}'");
 		if (!pendingKeys.IsResponse(inputName))
@@ -1179,20 +1203,27 @@ void fragment() {
 
 	public override void _Input(InputEvent ev)
 	{
+		if (ev is InputEventMouseMotion) return;
+		if ((ev is InputEventKey kv) && (!kv.IsPressed())) return;
+		if (IsMouseWheel(ev)) return;
+
 		if (ev.IsActionPressed(CloseTrial))
 		{
+			log("input: cancel trial");
 			CancelTrial();
 			return;
 		}
 
 		if (ev.IsActionPressed(Pause))
 		{
+			log("input: pause");
 			TogglePause();
 			return;
 		}
 
 		if (isDrawPause)
 		{
+			log($"input: is in pause, ignoring: {ToStr(ev)}");
 			// The pause is in effect. Thus we ignore any input
 			return;
 		}
@@ -1208,7 +1239,10 @@ void fragment() {
 		}
 
 		if (!isWaitingResponse)
+		{
+			log($"input: not waiting for the response, ignoring: {ToStr(ev)}");
 			return;
+		}
 
 		if (examHasGlobalKeys)
 		{
