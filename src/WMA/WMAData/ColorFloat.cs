@@ -12,7 +12,7 @@ namespace WMAData
 
         public override string ToString()
         {
-            return $"r:{r};g:{g}b:{b}";
+            return $"r:{r:0.000};g:{g:0.000};b:{b:0.000}";
         }
 
         public static ColorFloat White = new ColorFloat { r = 1.0, g = 1.0, b = 1.0 };

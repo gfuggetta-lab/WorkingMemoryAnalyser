@@ -6,6 +6,9 @@ namespace WMAData
 {
     public interface IExperimentCheckResponse
     {
-
+        void ProcessResponse(ResponseButton button, 
+            int trialIdx, 
+            //out result.observedDataResponseRecord, 
+            out bool isCorr);
     }
 }

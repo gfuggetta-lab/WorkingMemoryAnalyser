@@ -7,7 +7,7 @@ using WMAData;
 
 namespace WMAFiles
 {
-    public class TextExperimentData : IExperimentData
+    public class TextExperimentData : IExperimentData, IExperimentCheckResponse
     {
         public Configuration cfg;
         public string Overview;
@@ -87,6 +87,22 @@ namespace WMAFiles
         public bool UseOmission()
         {
             return false;
+        }
+
+        public void ProcessResponse(ResponseButton button,
+            int trialIdx,
+            //out result.observedDataResponseRecord, 
+            out bool isCorr)
+        {
+            isCorr = false;
+            
+            if (trials == null)
+                return;
+
+            if ((trialIdx < 0) || (trialIdx >= trials.Count))
+                return;
+
+            cfg.ProcessResponse(button, trials[trialIdx], out var _, out isCorr);
         }
     }
 }
