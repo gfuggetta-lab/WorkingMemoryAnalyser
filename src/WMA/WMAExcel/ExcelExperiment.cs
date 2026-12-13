@@ -563,5 +563,11 @@ namespace WMAExcel
         {
             return true;
         }
+
+        public IResultReport PrepareReport()
+        {
+            return null;
+        }
+
     }
 }

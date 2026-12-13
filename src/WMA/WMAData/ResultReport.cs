@@ -5,7 +5,7 @@ using System.Text;
 
 namespace WMAData
 {
-    public class ResultReport : IResultReport
+    public class ResultReport 
     {
         // For the consistency of the format and backwards compatibility
         // with the origin, United Kingdom date format is used.
@@ -177,7 +177,11 @@ namespace WMAData
             return (int)Math.Round(value * 255.0);
         }
 
-        /*
+        public void TrialEnded(object trial, TrialResults res)
+        {
+
+        }
+        /*        
         public void WriteTrial(TrialOrder trial, TrialResults res)
         {
             if (trial == null)

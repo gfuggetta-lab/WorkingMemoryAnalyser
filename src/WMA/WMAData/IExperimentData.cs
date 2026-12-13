@@ -25,5 +25,7 @@ namespace WMAData
         void GetPreloadSounds(List<string> names);
 
         bool UseOmission();
+
+        IResultReport PrepareReport();
     }
 }

@@ -66,6 +66,9 @@ namespace WMAData
 
         // the message to be logged
         public string logMessage;
+
+        // used for the TrialEnd as a reference for the report data
+        public object auxdata;
     }
 
     public enum PlayItemPos

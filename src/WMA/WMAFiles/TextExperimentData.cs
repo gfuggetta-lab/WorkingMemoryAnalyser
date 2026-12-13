@@ -104,5 +104,12 @@ namespace WMAFiles
 
             cfg.ProcessResponse(button, trials[trialIdx], out var _, out isCorr);
         }
+
+        public IResultReport PrepareReport()
+        {
+            ResultReportCsv res = new ResultReportCsv();
+            res.SetConfig(cfg);
+            return res;
+        }
     }
 }

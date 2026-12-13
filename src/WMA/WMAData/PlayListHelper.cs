@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices.ComTypes;
 using System.Text;
 using System.Threading;
 using static System.Net.Mime.MediaTypeNames;
@@ -269,11 +270,12 @@ namespace WMAData
             itm.text = name;
             return itm;
         }
-        public static PlayItem EndTrial(this PlayList list, string name, double ofsMs)
+        public static PlayItem EndTrial(this PlayList list, string name, double ofsMs, object trialData)
         {
             var itm = list.Add(ofsMs);
             itm.itemType = PlayItemType.TrialEnd;
             itm.text = name;
+            itm.auxdata = trialData;
             return itm;
         }
         public static PlayItem StartSection(this PlayList list, string name, double ofsMs, double duration)

@@ -17,10 +17,15 @@ namespace WMAData
         /* todo:
          * 
          * 
-        void SetConfig(Configuration cfg);
-        void WriteTrial(TrialOrder trial, TrialResults res);
-        */
+        void SetConfig(Configuration cfg);*/
+        void TrialEnded(object endTrialData, TrialResults res);
+
+
+        void WriteToFile(string fileName);
     }
+
+
+    // todo: add a generic track time data
 
     public class TrialResults
     {

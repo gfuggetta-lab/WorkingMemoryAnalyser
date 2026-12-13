@@ -609,7 +609,7 @@ namespace WMAFiles
             Schedule_Response(tr, dst, ref ofsTime);
             Schedule_AfterResponse(tr, dst, isBaselineCondition, ref ofsTime);
 
-            dst.EndTrial($"trial {tr.taskType}", ofsTime);
+            dst.EndTrial($"trial {tr.taskType}", ofsTime, tr);
         }
         private void ScheduleTrials(List<TrialOrder> trials, List<PauseData> pauses, PlayList dst)
         {
