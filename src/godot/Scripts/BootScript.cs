@@ -71,7 +71,7 @@ public partial class BootScript : Node2D
 	//public TrialOrder curTrial = null;
 	private int curTrialIdx = -1;
 	public TrialResults result = new TrialResults();
-	public ResultReport report = new ResultReport();
+	public IResultReport report = null;
 	public IAsyncExperimentNotifier notifier = null;
 
 	private ulong timeOfExperimentStart;
@@ -213,6 +213,13 @@ public partial class BootScript : Node2D
 		curTrialIdx = -1; // needed to handle TrialStart properly
 
 		timeOfExperimentStart = Time.GetTicksMsec();
+		report = examData.PrepareReport();
+		if (report == null)
+		{
+			log($"WARNING: the exam data doesn't provide its own report");
+			report = new ResultReportNothing();
+		}
+
 		if (ExperimentShared.data != null)
 			report.SetExperiment(ExperimentShared.data);
 
@@ -689,8 +696,7 @@ void fragment() {
 					log($"Trial end: {itm.text}; {(curTrialIdx + 1)}/{trialCount}");
 					result.blank_onsetTime = (int)(Time.GetTicksMsec() - timeOfExperimentStart);
 
-					// TODO: implement report writing
-					//report.WriteTrial(curTrial, result);
+					report.TrialEnded(itm.auxdata, result);
 					
 					if ((curTrialIdx+1) >= trialCount)
 					{
@@ -1005,9 +1011,15 @@ void fragment() {
 		if (!Directory.Exists(d))
 			Directory.CreateDirectory(d); ;
 
-		var repText = report.text.ToString();
-		File.WriteAllText(fn, repText);
-
+		log($"writing report file: {fn}");
+		try
+		{
+			report.WriteToFile(fn);
+		}
+		catch (Exception x)
+		{
+			log($"error while writing the report: {x.Message}");
+		}
 		SuccessResultForm.ShowSuccessForm(this, d, resultFileName);
 	}
 
