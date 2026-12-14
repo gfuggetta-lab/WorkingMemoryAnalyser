@@ -224,7 +224,14 @@ public partial class BootScript : Node2D
 
         bool schResult = examData.SchedulePlaylist(tm, playList, out trialCount);
         log($"loaded: {inpNum}; schedule: {schResult}; trials: {trialCount}");
-        playList.AddNotfierUI(NotifierUIConfig.left, 20);
+        var triggerConfig = new NotifierUIConfig
+        {
+            durationMs = ExperimentShared.Settings.TriggerDurationMs,
+            sizeCm = ExperimentShared.Settings.TriggerSizeCm,
+            offsetXCm = NotifierUIConfig.left.offsetXCm,
+            offsetYCm = NotifierUIConfig.left.offsetYCm
+        };
+        playList.AddNotfierUI(triggerConfig, 20);
 
         //exam.Schedule(tm, trials, pauses, playList);
         //curTrial = trials[0];

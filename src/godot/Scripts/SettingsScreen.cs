@@ -9,12 +9,16 @@ public partial class SettingsScreen : Control
     [Export] public CheckBox DisplayInfoCheckBox { get; set; }
     [Export] public CheckBox SectionInfoCheckBox { get; set; }
     [Export] public OptionButton SerialPortOption { get; set; }
+    [Export] public SpinBox TriggerDurationInput { get; set; }
+    [Export] public SpinBox TriggerSizeInput { get; set; }
     [Export] public Label SaveErrorLabel { get; set; }
 
     public override void _Ready()
     {
         DisplayInfoCheckBox.SetPressedNoSignal(ExperimentShared.Settings.ShowDisplayInfo);
         SectionInfoCheckBox.SetPressedNoSignal(ExperimentShared.Settings.ShowSectionInfo);
+        TriggerDurationInput.SetValueNoSignal(ExperimentShared.Settings.TriggerDurationMs);
+        TriggerSizeInput.SetValueNoSignal(ExperimentShared.Settings.TriggerSizeCm);
         PopulateSerialPorts();
         DisplayInfoCheckBox.GrabFocus();
     }
@@ -72,6 +76,18 @@ public partial class SettingsScreen : Control
         SaveSettings();
     }
 
+    private void OnTriggerDurationChanged(double value)
+    {
+        ExperimentShared.Settings.TriggerDurationMs = (int)value;
+        SaveSettings();
+    }
+
+    private void OnTriggerSizeChanged(double value)
+    {
+        ExperimentShared.Settings.TriggerSizeCm = value;
+        SaveSettings();
+    }
+
     private void SaveSettings()
     {
         Error error = ExperimentShared.Settings.Save();
@@ -82,6 +98,9 @@ public partial class SettingsScreen : Control
 
     private void OnClosePressed()
     {
+        TriggerDurationInput.Apply();
+        TriggerSizeInput.Apply();
+
         if (ReturnToPreviousScreen != null)
         {
             ReturnToPreviousScreen();

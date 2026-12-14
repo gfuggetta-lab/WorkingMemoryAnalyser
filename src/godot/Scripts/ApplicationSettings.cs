@@ -7,12 +7,16 @@ public sealed class ApplicationSettings
     public bool ShowDisplayInfo { get; set; } = true;
     public bool ShowSectionInfo { get; set; } = true;
     public string NotificationSerialPort { get; set; } = string.Empty;
+    public int TriggerDurationMs { get; set; } = 30;
+    public double TriggerSizeCm { get; set; } = 1.0;
 
     public void Load()
     {
         ShowDisplayInfo = true;
         ShowSectionInfo = true;
         NotificationSerialPort = string.Empty;
+        TriggerDurationMs = 30;
+        TriggerSizeCm = 1.0;
         using var config = new ConfigFile();
         Error error = config.Load(FilePath);
         if (error == Error.FileNotFound) return;
@@ -27,6 +31,9 @@ public sealed class ApplicationSettings
         Variant port = config.GetValue("notification", "serial_port", "");
         if (port.VariantType == Variant.Type.String)
             NotificationSerialPort = port.AsString().Trim();
+        double duration = ReadNumber(config, "trigger_duration_ms", 30, 1, int.MaxValue);
+        TriggerDurationMs = duration == System.Math.Truncate(duration) ? (int)duration : 30;
+        TriggerSizeCm = ReadNumber(config, "trigger_size_cm", 1.0, 0.01, double.MaxValue);
     }
 
     public Error Save()
@@ -35,7 +42,19 @@ public sealed class ApplicationSettings
         config.SetValue("display", "show_display_info", ShowDisplayInfo);
         config.SetValue("display", "show_section_info", ShowSectionInfo);
         config.SetValue("notification", "serial_port", NotificationSerialPort ?? string.Empty);
+        config.SetValue("notification", "trigger_duration_ms", TriggerDurationMs);
+        config.SetValue("notification", "trigger_size_cm", TriggerSizeCm);
         return config.Save(FilePath);
+    }
+
+    private static double ReadNumber(ConfigFile config, string key, double fallback, double minimum, double maximum)
+    {
+        Variant value = config.GetValue("notification", key, fallback);
+        if (value.VariantType != Variant.Type.Int && value.VariantType != Variant.Type.Float)
+            return fallback;
+
+        double number = value.AsDouble();
+        return double.IsFinite(number) && number >= minimum && number <= maximum ? number : fallback;
     }
 
     private static bool ReadBool(ConfigFile config, string key)
