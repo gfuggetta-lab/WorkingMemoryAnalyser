@@ -170,7 +170,9 @@ namespace LufaUSB
 
         public async Task Ping(CancellationToken cancel)
         {
-            await write("X", cancel);
+            await StartTrial(cancel);
+            await write($"M 0 I {PhotodiodeInput} 1 P 1", cancel, 10);
+            await write($"M 1 I {PhotodiodeInput} 0 P 200", cancel, 10000);
         }
 
     }

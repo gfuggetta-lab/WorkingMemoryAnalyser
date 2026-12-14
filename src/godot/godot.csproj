@@ -16,6 +16,7 @@
     <ProjectReference Include="..\WMA\MonitorInfo.macOS\MonitorInfo.macOS.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\LufaUSB\LufaUSB.csproj" />
     <ProjectReference Include="..\WMA\MonitorInfo.Abstractions\MonitorInfo.Abstractions.csproj" />
     <ProjectReference Include="..\WMA\MonitorInfo\MonitorInfo.csproj" />
     <ProjectReference Include="..\WMA\WMAData\WMAData.csproj" />
