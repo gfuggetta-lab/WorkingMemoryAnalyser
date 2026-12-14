@@ -45,6 +45,7 @@ namespace WMAFiles
             sex = exp.Sex;
             handedness = exp.Handedness;
             trialOrderFileNo = exp.TrialOrderNum;
+            displayType = exp.DisplayType;
         }
 
         public void SetConfig(Configuration cfg)
