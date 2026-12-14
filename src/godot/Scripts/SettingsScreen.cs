@@ -12,6 +12,7 @@ public partial class SettingsScreen : Control
     [Export] public SpinBox TriggerDurationInput { get; set; }
     [Export] public SpinBox TriggerSizeInput { get; set; }
     [Export] public SpinBox PreparationTimeInput { get; set; }
+    [Export] public SpinBox OffsetTimeMarkerInput { get; set; }
     [Export] public Label SaveErrorLabel { get; set; }
 
     public override void _Ready()
@@ -21,6 +22,7 @@ public partial class SettingsScreen : Control
         TriggerDurationInput.SetValueNoSignal(ExperimentShared.Settings.TriggerDurationMs);
         TriggerSizeInput.SetValueNoSignal(ExperimentShared.Settings.TriggerSizeCm);
         PreparationTimeInput.SetValueNoSignal(ExperimentShared.Settings.PreparationTimeMs);
+        OffsetTimeMarkerInput.SetValueNoSignal(ExperimentShared.Settings.OffsetTimeMarker);
         PopulateSerialPorts();
         DisplayInfoCheckBox.GrabFocus();
     }
@@ -96,6 +98,12 @@ public partial class SettingsScreen : Control
         SaveSettings();
     }
 
+    private void OnOffsetTimeMarkerChanged(double value)
+    {
+        ExperimentShared.Settings.OffsetTimeMarker = (int)value;
+        SaveSettings();
+    }
+
     private void SaveSettings()
     {
         Error error = ExperimentShared.Settings.Save();
@@ -109,6 +117,7 @@ public partial class SettingsScreen : Control
         TriggerDurationInput.Apply();
         TriggerSizeInput.Apply();
         PreparationTimeInput.Apply();
+        OffsetTimeMarkerInput.Apply();
 
         if (ReturnToPreviousScreen != null)
         {

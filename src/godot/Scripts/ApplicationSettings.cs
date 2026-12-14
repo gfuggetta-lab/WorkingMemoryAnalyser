@@ -10,6 +10,7 @@ public sealed class ApplicationSettings
     public int TriggerDurationMs { get; set; } = 30;
     public double TriggerSizeCm { get; set; } = 1.0;
     public int PreparationTimeMs { get; set; } = 20;
+    public int OffsetTimeMarker { get; set; } = 0;
 
     public void Load()
     {
@@ -19,6 +20,7 @@ public sealed class ApplicationSettings
         TriggerDurationMs = 30;
         TriggerSizeCm = 1.0;
         PreparationTimeMs = 20;
+        OffsetTimeMarker = 0;
         using var config = new ConfigFile();
         Error error = config.Load(FilePath);
         if (error == Error.FileNotFound) return;
@@ -38,6 +40,8 @@ public sealed class ApplicationSettings
         TriggerSizeCm = ReadNumber(config, "trigger_size_cm", 1.0, 0.01, double.MaxValue);
         double preparationTime = ReadNumber(config, "preparation_time_ms", 20, 0, int.MaxValue);
         PreparationTimeMs = preparationTime == System.Math.Truncate(preparationTime) ? (int)preparationTime : 20;
+        double offsetMarker = ReadNumber(config, "offset_time_marker", 0, 0, 255);
+        OffsetTimeMarker = offsetMarker == System.Math.Truncate(offsetMarker) ? (int)offsetMarker : 0;
     }
 
     public Error Save()
@@ -49,6 +53,7 @@ public sealed class ApplicationSettings
         config.SetValue("notification", "trigger_duration_ms", TriggerDurationMs);
         config.SetValue("notification", "trigger_size_cm", TriggerSizeCm);
         config.SetValue("notification", "preparation_time_ms", PreparationTimeMs);
+        config.SetValue("notification", "offset_time_marker", OffsetTimeMarker);
         return config.Save(FilePath);
     }
 
