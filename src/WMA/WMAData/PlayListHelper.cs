@@ -350,7 +350,7 @@ namespace WMAData
             {
                 if (itm.markerValue == 0) 
                     continue;
-                var box = notifiers.AddBar(defNotify.sizeCm, defNotify.sizeCm, 0, ColorFloat.White, itm.startMs, 30);
+                var box = notifiers.AddBar(defNotify.sizeCm, defNotify.sizeCm, 0, ColorFloat.White, itm.startMs, defNotify.durationMs);
                 box.pos = PlayItemPos.CornerOffset;
                 box.posOffsetXCm = defNotify.offsetXCm;
                 box.posOffsetYCm = defNotify.offsetYCm;

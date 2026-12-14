@@ -10,6 +10,8 @@ namespace WMAData
         public double offsetXCm;
         public double offsetYCm;
 
+        public int durationMs = 30;
+
         public static NotifierUIConfig left = new NotifierUIConfig
         {
             sizeCm = 1.0,
