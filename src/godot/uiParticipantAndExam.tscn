@@ -54,11 +54,13 @@ offset_bottom = 693.0
 text = "Participant's initials"
 
 [node name="MarginContainer" type="MarginContainer" parent="FormPanel" unique_id=580400125]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-theme_override_constants/margin_left = 20
+layout_mode = 1
+anchors_preset = -1
+offset_right = 610.0
+offset_bottom = 166.0
+theme_override_constants/margin_left = 120
 theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 0
 
 [node name="vboxPersonAndExam" type="VBoxContainer" parent="FormPanel/MarginContainer" unique_id=716960671]
 layout_mode = 2
