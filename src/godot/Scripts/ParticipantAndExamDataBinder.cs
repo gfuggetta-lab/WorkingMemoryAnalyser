@@ -17,6 +17,8 @@ public partial class ParticipantAndExamDataBinder : Control
     [Export] public Button selectExperimentButton;
     [Export] public FileDialog experimentDirectoryDialog;
     [Export] public Button aboutButton;
+    [Export] public Button configureButton;
+    [Export] public PackedScene configurationScene;
     [Export] public AcceptDialog aboutDialog;
     [Export] public SceneLoad nextSceneLoader;
 
@@ -30,6 +32,7 @@ public partial class ParticipantAndExamDataBinder : Control
     private readonly ButtonGroup monitorButtonGroup = new ButtonGroup();
     private readonly Dictionary<BaseButton, ConnectedMonitor> monitorByButton = new Dictionary<BaseButton, ConnectedMonitor>();
     private ConnectedMonitor selectedMonitor;
+    private SettingsScreen settingsScreen;
 
     [Signal]
     public delegate void dataReceivedEventHandler();
@@ -60,6 +63,9 @@ public partial class ParticipantAndExamDataBinder : Control
 
         if (aboutButton != null)
             aboutButton.Pressed += ShowAboutDialog;
+
+        if (configureButton != null)
+            configureButton.Pressed += ShowConfiguration;
 
         UpdateData();
     }
@@ -283,6 +289,23 @@ public partial class ParticipantAndExamDataBinder : Control
         {
             OnFileDialogCanceled();
         }
+    }
+
+    private void ShowConfiguration()
+    {
+        if (GodotObject.IsInstanceValid(settingsScreen))
+            return;
+
+        var formPanel = GetNode<Control>("FormPanel");
+        settingsScreen = configurationScene.Instantiate<SettingsScreen>();
+        settingsScreen.ReturnToPreviousScreen = () =>
+        {
+            formPanel.Show();
+            configureButton.GrabFocus();
+            settingsScreen = null;
+        };
+        formPanel.Hide();
+        AddChild(settingsScreen);
     }
 
     private void ShowAboutDialog()

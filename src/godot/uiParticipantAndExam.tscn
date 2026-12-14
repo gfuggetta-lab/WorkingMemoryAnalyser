@@ -5,8 +5,9 @@
 [ext_resource type="Script" uid="uid://ri8ujbhpth3d" path="res://Scripts/QuitApp.cs" id="2_a4yq7"]
 [ext_resource type="PackedScene" uid="uid://b61tfka4qu14w" path="res://uiInstructions.tscn" id="3_7pu50"]
 [ext_resource type="Script" uid="uid://bh06wj3r701oh" path="res://Scripts/PopupSizeLimit.cs" id="5_7pu50"]
+[ext_resource type="PackedScene" path="res://uiSettings.tscn" id="6_config"]
 
-[node name="uiParticipantAndExam" type="Control" unique_id=1922825012 node_paths=PackedStringArray("ageInput", "sexInput", "handednessInput", "monitorsGroup", "overviewText", "enableButton", "selectExperimentButton", "experimentDirectoryDialog", "aboutButton", "aboutDialog", "nextSceneLoader", "trialNumber")]
+[node name="uiParticipantAndExam" type="Control" unique_id=1922825012 node_paths=PackedStringArray("ageInput", "sexInput", "handednessInput", "monitorsGroup", "overviewText", "enableButton", "selectExperimentButton", "experimentDirectoryDialog", "aboutButton", "configureButton", "aboutDialog", "nextSceneLoader", "trialNumber")]
 custom_minimum_size = Vector2(836, 503)
 layout_mode = 3
 anchors_preset = 15
@@ -24,6 +25,8 @@ enableButton = NodePath("FormPanel/btnBegin")
 selectExperimentButton = NodePath("FormPanel/btnSelectExperiment")
 experimentDirectoryDialog = NodePath("OpenFileDialog")
 aboutButton = NodePath("FormPanel/btnAbout")
+configureButton = NodePath("FormPanel/btnConfigure")
+configurationScene = ExtResource("6_config")
 aboutDialog = NodePath("AboutDialog")
 nextSceneLoader = NodePath("ToInstructions")
 trialNumber = NodePath("FormPanel/MarginContainer/vboxPersonAndExam/hboxExamTrialSess/vboxTrialNum/cmbInputFile")
@@ -2103,6 +2106,18 @@ offset_top = 169.0
 offset_right = 149.0
 offset_bottom = 210.0
 text = "Select experiment"
+
+[node name="btnConfigure" type="Button" parent="FormPanel"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -267.0
+offset_top = 155.0
+offset_right = -157.0
+offset_bottom = 191.0
+grow_horizontal = 0
+text = "Configure"
 
 [node name="btnAbout" type="Button" parent="FormPanel" unique_id=391105848]
 layout_mode = 1

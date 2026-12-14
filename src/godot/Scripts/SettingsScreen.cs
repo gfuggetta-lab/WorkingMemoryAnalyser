@@ -1,7 +1,10 @@
 using Godot;
+using System;
 
 public partial class SettingsScreen : Control
 {
+    public Action ReturnToPreviousScreen { get; set; }
+
     [Export] public CheckBox DisplayInfoCheckBox { get; set; }
     [Export] public CheckBox SectionInfoCheckBox { get; set; }
     [Export] public Label SaveErrorLabel { get; set; }
@@ -10,6 +13,7 @@ public partial class SettingsScreen : Control
     {
         DisplayInfoCheckBox.SetPressedNoSignal(ExperimentShared.Settings.ShowDisplayInfo);
         SectionInfoCheckBox.SetPressedNoSignal(ExperimentShared.Settings.ShowSectionInfo);
+        DisplayInfoCheckBox.GrabFocus();
     }
 
     private void OnDisplayInfoToggled(bool enabled)
@@ -34,6 +38,13 @@ public partial class SettingsScreen : Control
 
     private void OnClosePressed()
     {
+        if (ReturnToPreviousScreen != null)
+        {
+            ReturnToPreviousScreen();
+            QueueFree();
+            return;
+        }
+
         GetTree().Quit();
     }
 }
