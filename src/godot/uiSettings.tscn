@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://Scripts/SettingsScreen.cs" id="1"]
 
-[node name="Settings" type="Control" node_paths=PackedStringArray("DisplayInfoCheckBox", "SectionInfoCheckBox", "SerialPortOption", "TriggerDurationInput", "TriggerSizeInput", "SaveErrorLabel")]
+[node name="Settings" type="Control" node_paths=PackedStringArray("DisplayInfoCheckBox", "SectionInfoCheckBox", "SerialPortOption", "TriggerDurationInput", "TriggerSizeInput", "PreparationTimeInput", "SaveErrorLabel")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -15,6 +15,7 @@ SectionInfoCheckBox = NodePath("Margin/Center/Options/SectionInfo")
 SerialPortOption = NodePath("Margin/Center/Options/NotificationPort/SerialPort")
 TriggerDurationInput = NodePath("Margin/Center/Options/TriggerDuration/Value")
 TriggerSizeInput = NodePath("Margin/Center/Options/TriggerSize/Value")
+PreparationTimeInput = NodePath("Margin/Center/Options/PreparationTime/Value")
 SaveErrorLabel = NodePath("Margin/Center/Options/SaveError")
 
 [node name="Background" type="ColorRect" parent="."]
@@ -110,6 +111,22 @@ step = 0.01
 value = 1.0
 allow_greater = true
 
+[node name="PreparationTime" type="VBoxContainer" parent="Margin/Center/Options"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Label" type="Label" parent="Margin/Center/Options/PreparationTime"]
+layout_mode = 2
+text = "Preparation Time (ms)"
+
+[node name="Value" type="SpinBox" parent="Margin/Center/Options/PreparationTime"]
+custom_minimum_size = Vector2(260, 36)
+layout_mode = 2
+min_value = 0.0
+max_value = 2147483647.0
+step = 1.0
+value = 20.0
+
 [node name="SaveError" type="Label" parent="Margin/Center/Options"]
 visible = false
 custom_minimum_size = Vector2(240, 0)
@@ -128,4 +145,5 @@ text = "Close"
 [connection signal="item_selected" from="Margin/Center/Options/NotificationPort/SerialPort" to="." method="OnSerialPortSelected"]
 [connection signal="value_changed" from="Margin/Center/Options/TriggerDuration/Value" to="." method="OnTriggerDurationChanged"]
 [connection signal="value_changed" from="Margin/Center/Options/TriggerSize/Value" to="." method="OnTriggerSizeChanged"]
+[connection signal="value_changed" from="Margin/Center/Options/PreparationTime/Value" to="." method="OnPreparationTimeChanged"]
 [connection signal="pressed" from="Margin/Center/Options/Close" to="." method="OnClosePressed"]

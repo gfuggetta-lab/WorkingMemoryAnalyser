@@ -11,6 +11,7 @@ public partial class SettingsScreen : Control
     [Export] public OptionButton SerialPortOption { get; set; }
     [Export] public SpinBox TriggerDurationInput { get; set; }
     [Export] public SpinBox TriggerSizeInput { get; set; }
+    [Export] public SpinBox PreparationTimeInput { get; set; }
     [Export] public Label SaveErrorLabel { get; set; }
 
     public override void _Ready()
@@ -19,6 +20,7 @@ public partial class SettingsScreen : Control
         SectionInfoCheckBox.SetPressedNoSignal(ExperimentShared.Settings.ShowSectionInfo);
         TriggerDurationInput.SetValueNoSignal(ExperimentShared.Settings.TriggerDurationMs);
         TriggerSizeInput.SetValueNoSignal(ExperimentShared.Settings.TriggerSizeCm);
+        PreparationTimeInput.SetValueNoSignal(ExperimentShared.Settings.PreparationTimeMs);
         PopulateSerialPorts();
         DisplayInfoCheckBox.GrabFocus();
     }
@@ -88,6 +90,12 @@ public partial class SettingsScreen : Control
         SaveSettings();
     }
 
+    private void OnPreparationTimeChanged(double value)
+    {
+        ExperimentShared.Settings.PreparationTimeMs = (int)value;
+        SaveSettings();
+    }
+
     private void SaveSettings()
     {
         Error error = ExperimentShared.Settings.Save();
@@ -100,6 +108,7 @@ public partial class SettingsScreen : Control
     {
         TriggerDurationInput.Apply();
         TriggerSizeInput.Apply();
+        PreparationTimeInput.Apply();
 
         if (ReturnToPreviousScreen != null)
         {

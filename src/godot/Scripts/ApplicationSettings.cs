@@ -9,6 +9,7 @@ public sealed class ApplicationSettings
     public string NotificationSerialPort { get; set; } = string.Empty;
     public int TriggerDurationMs { get; set; } = 30;
     public double TriggerSizeCm { get; set; } = 1.0;
+    public int PreparationTimeMs { get; set; } = 20;
 
     public void Load()
     {
@@ -17,6 +18,7 @@ public sealed class ApplicationSettings
         NotificationSerialPort = string.Empty;
         TriggerDurationMs = 30;
         TriggerSizeCm = 1.0;
+        PreparationTimeMs = 20;
         using var config = new ConfigFile();
         Error error = config.Load(FilePath);
         if (error == Error.FileNotFound) return;
@@ -34,6 +36,8 @@ public sealed class ApplicationSettings
         double duration = ReadNumber(config, "trigger_duration_ms", 30, 1, int.MaxValue);
         TriggerDurationMs = duration == System.Math.Truncate(duration) ? (int)duration : 30;
         TriggerSizeCm = ReadNumber(config, "trigger_size_cm", 1.0, 0.01, double.MaxValue);
+        double preparationTime = ReadNumber(config, "preparation_time_ms", 20, 0, int.MaxValue);
+        PreparationTimeMs = preparationTime == System.Math.Truncate(preparationTime) ? (int)preparationTime : 20;
     }
 
     public Error Save()
@@ -44,6 +48,7 @@ public sealed class ApplicationSettings
         config.SetValue("notification", "serial_port", NotificationSerialPort ?? string.Empty);
         config.SetValue("notification", "trigger_duration_ms", TriggerDurationMs);
         config.SetValue("notification", "trigger_size_cm", TriggerSizeCm);
+        config.SetValue("notification", "preparation_time_ms", PreparationTimeMs);
         return config.Save(FilePath);
     }
 
