@@ -339,6 +339,23 @@ namespace WMAData
             return pt;
         }
 
+        public static void AddOffsetMarkers(this PlayList list, int marker)
+        {
+            if (list == null) 
+                return;
+
+            foreach (var itm in list.items)
+            {
+                if (itm.itemType != PlayItemType.SectionStart)
+                    continue;
+                if (itm.markerValue != 0)
+                    continue;
+                if (itm.text.Contains(">"))
+                    itm.markerValue = marker;
+                else if (string.Compare(itm.text, "Rsp", true) == 0)
+                    itm.markerValue = marker;
+            }
+        }
 
         public static void AddNotfierUI(this PlayList list, NotifierUIConfig defNotify, 
             // prepMs is the minimum number of miliseconds that should be used before 

@@ -231,6 +231,7 @@ public partial class BootScript : Node2D
             offsetXCm = NotifierUIConfig.left.offsetXCm,
             offsetYCm = NotifierUIConfig.left.offsetYCm
         };
+        playList.AddOffsetMarkers(ExperimentShared.Settings.OffsetTimeMarker);
         playList.AddNotfierUI(triggerConfig, ExperimentShared.Settings.PreparationTimeMs);
 
         //exam.Schedule(tm, trials, pauses, playList);
