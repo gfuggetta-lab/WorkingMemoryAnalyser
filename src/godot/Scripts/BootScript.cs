@@ -113,7 +113,9 @@ public partial class BootScript : Node2D
     {
         string port = ExperimentShared.Settings.NotificationSerialPort;
         if (string.IsNullOrWhiteSpace(port))
-            return null;
+        {
+            return new NothingNotifier();
+        }
 
         var l = new LufaNotifier(port);
         l.Logger = (string msg) =>
