@@ -111,13 +111,22 @@ public partial class BootScript : Node2D
 
     private IAsyncExperimentNotifier PrepareNotifier()
     {
-        var l = new LufaNotifier("COM3");
+        string port = ExperimentShared.Settings.NotificationSerialPort;
+        if (string.IsNullOrWhiteSpace(port))
+            return null;
+
+        var l = new LufaNotifier(port);
         l.Logger = (string msg) =>
         {
             log($"Lufa: {msg}");
         };
         return l;
-        //return new LoggingNotifier();
+    }
+
+    public override void _ExitTree()
+    {
+        (notifier as IDisposable)?.Dispose();
+        notifier = null;
     }
 
     public static IExperimentReader[] readers = new IExperimentReader[]

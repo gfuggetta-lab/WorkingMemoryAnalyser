@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.IO.Ports;
 
 public partial class SettingsScreen : Control
 {
@@ -7,13 +8,56 @@ public partial class SettingsScreen : Control
 
     [Export] public CheckBox DisplayInfoCheckBox { get; set; }
     [Export] public CheckBox SectionInfoCheckBox { get; set; }
+    [Export] public OptionButton SerialPortOption { get; set; }
     [Export] public Label SaveErrorLabel { get; set; }
 
     public override void _Ready()
     {
         DisplayInfoCheckBox.SetPressedNoSignal(ExperimentShared.Settings.ShowDisplayInfo);
         SectionInfoCheckBox.SetPressedNoSignal(ExperimentShared.Settings.ShowSectionInfo);
+        PopulateSerialPorts();
         DisplayInfoCheckBox.GrabFocus();
+    }
+
+    private void PopulateSerialPorts()
+    {
+        SerialPortOption.Clear();
+        SerialPortOption.AddItem("None");
+        SerialPortOption.SetItemMetadata(0, "");
+        string selectedPort = ExperimentShared.Settings.NotificationSerialPort;
+        int selectedIndex = 0;
+
+        try
+        {
+            string[] ports = SerialPort.GetPortNames();
+            Array.Sort(ports, StringComparer.OrdinalIgnoreCase);
+            foreach (string port in ports)
+            {
+                int index = SerialPortOption.ItemCount;
+                SerialPortOption.AddItem(port);
+                SerialPortOption.SetItemMetadata(index, port);
+                if (string.Equals(port, selectedPort, StringComparison.OrdinalIgnoreCase))
+                    selectedIndex = index;
+            }
+        }
+        catch (Exception exception)
+        {
+            GD.PushWarning($"Unable to enumerate serial ports: {exception.Message}");
+        }
+
+        if (!string.IsNullOrEmpty(selectedPort) && selectedIndex == 0)
+        {
+            selectedIndex = SerialPortOption.ItemCount;
+            SerialPortOption.AddItem($"{selectedPort} (unavailable)");
+            SerialPortOption.SetItemMetadata(selectedIndex, selectedPort);
+        }
+        SerialPortOption.Select(selectedIndex);
+    }
+
+    private void OnSerialPortSelected(long index)
+    {
+        ExperimentShared.Settings.NotificationSerialPort = SerialPortOption.GetItemMetadata((int)index).AsString();
+        SaveSettings();
     }
 
     private void OnDisplayInfoToggled(bool enabled)

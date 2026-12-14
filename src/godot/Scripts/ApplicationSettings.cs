@@ -6,11 +6,13 @@ public sealed class ApplicationSettings
 
     public bool ShowDisplayInfo { get; set; } = true;
     public bool ShowSectionInfo { get; set; } = true;
+    public string NotificationSerialPort { get; set; } = string.Empty;
 
     public void Load()
     {
         ShowDisplayInfo = true;
         ShowSectionInfo = true;
+        NotificationSerialPort = string.Empty;
         using var config = new ConfigFile();
         Error error = config.Load(FilePath);
         if (error == Error.FileNotFound) return;
@@ -22,6 +24,9 @@ public sealed class ApplicationSettings
 
         ShowDisplayInfo = ReadBool(config, "show_display_info");
         ShowSectionInfo = ReadBool(config, "show_section_info");
+        Variant port = config.GetValue("notification", "serial_port", "");
+        if (port.VariantType == Variant.Type.String)
+            NotificationSerialPort = port.AsString().Trim();
     }
 
     public Error Save()
@@ -29,6 +34,7 @@ public sealed class ApplicationSettings
         using var config = new ConfigFile();
         config.SetValue("display", "show_display_info", ShowDisplayInfo);
         config.SetValue("display", "show_section_info", ShowSectionInfo);
+        config.SetValue("notification", "serial_port", NotificationSerialPort ?? string.Empty);
         return config.Save(FilePath);
     }
 
