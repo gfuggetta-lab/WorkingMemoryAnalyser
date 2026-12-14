@@ -343,7 +343,7 @@ namespace WMAData
         public static void AddNotfierUI(this PlayList list, NotifierUIConfig defNotify, 
             // prepMs is the minimum number of miliseconds that should be used before 
             // sending Notify
-            double prepMs)
+            int prepMs)
         {
             PlayList notifiers = new PlayList();
             foreach (var itm in list.items)
