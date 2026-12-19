@@ -8,6 +8,12 @@ namespace WMAData
 {
     public class NothingNotifier : IAsyncExperimentNotifier
     {
+        public bool WantUI = false;
+        public bool isUIPrepNeeded()
+        {
+            return WantUI;
+        }
+
         public Task StartTrial(CancellationToken cancel)
         {
             return Task.CompletedTask;
