@@ -15,6 +15,13 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1835098578]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.2509804, 0.2509804, 0.2509804, 1)
+
 [node name="QuitApp" type="Node" parent="." unique_id=755025789]
 script = ExtResource("1_q0dcj")
 

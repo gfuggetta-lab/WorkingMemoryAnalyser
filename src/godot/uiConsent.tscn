@@ -5,6 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://f6cd2mjrj6ul" path="res://uiParticipant.tscn" id="3_22opg"]
 [ext_resource type="Script" uid="uid://ri8ujbhpth3d" path="res://Scripts/QuitApp.cs" id="4_aug0a"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aug0a"]
+bg_color = Color(0.2509804, 0.2509804, 0.2509804, 1)
+
 [node name="Root" type="Control" unique_id=1325272697]
 layout_mode = 3
 anchors_preset = 15
@@ -20,6 +23,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_aug0a")
 
 [node name="ConsentCheck" type="Node" parent="ParticipantConsentForm" unique_id=1623414593 node_paths=PackedStringArray("mustBeChecked", "richTextLabelsWithLinks")]
 script = ExtResource("1_me1bm")

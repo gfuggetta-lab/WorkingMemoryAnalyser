@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://ri8ujbhpth3d" path="res://Scripts/QuitApp.cs" id="2_g1uyt"]
 [ext_resource type="PackedScene" uid="uid://kfxkun5kasfk" path="res://experiment.tscn" id="3_ellux"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g1uyt"]
+bg_color = Color(0.2509804, 0.2509804, 0.2509804, 1)
+
 [node name="uiInstructions" type="Control" unique_id=130860802 node_paths=PackedStringArray("instructionsImage", "playButton", "stopButton")]
 custom_minimum_size = Vector2(800, 541)
 layout_mode = 3
@@ -33,6 +36,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g1uyt")
 
 [node name="btnBegin" type="Button" parent="FormPanel" unique_id=281868584]
 layout_mode = 1

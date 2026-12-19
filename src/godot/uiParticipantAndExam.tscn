@@ -7,6 +7,9 @@
 [ext_resource type="Script" uid="uid://bh06wj3r701oh" path="res://Scripts/PopupSizeLimit.cs" id="5_7pu50"]
 [ext_resource type="PackedScene" path="res://uiSettings.tscn" id="6_config"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ys0ht"]
+bg_color = Color(0.2509804, 0.2509804, 0.2509804, 1)
+
 [node name="uiParticipantAndExam" type="Control" unique_id=1922825012 node_paths=PackedStringArray("ageInput", "sexInput", "handednessInput", "monitorsGroup", "overviewText", "enableButton", "selectExperimentButton", "experimentDirectoryDialog", "aboutButton", "configureButton", "aboutDialog", "nextSceneLoader", "trialNumber")]
 custom_minimum_size = Vector2(836, 503)
 layout_mode = 3
@@ -46,6 +49,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ys0ht")
 
 [node name="Label1" type="Label" parent="FormPanel" unique_id=1942164570]
 visible = false
@@ -2107,7 +2111,7 @@ offset_right = 149.0
 offset_bottom = 210.0
 text = "Select experiment"
 
-[node name="btnConfigure" type="Button" parent="FormPanel"]
+[node name="btnConfigure" type="Button" parent="FormPanel" unique_id=2141604199]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
