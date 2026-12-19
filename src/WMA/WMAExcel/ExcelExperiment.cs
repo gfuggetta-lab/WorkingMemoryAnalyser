@@ -308,12 +308,18 @@ namespace WMAExcel
 
             public static double GetAngleRadFromVtxCount(int vtxCount)
             {
-                switch(vtxCount)
+                // ressetting to zero
+                double res = Math.PI / 4;
+                switch (vtxCount)
                 {
                     case 2:
-                        return -Math.PI / 4;
+                    case 4:
+                    case 6:
+                    case 8:
+                    case 9: // 9 is inconsistent, but it's in the requirements
+                        return res + Math.PI / vtxCount; 
                     default:
-                        return 0.0;
+                        return res + 2 * Math.PI / vtxCount;
                 }
             }
 
@@ -487,6 +493,9 @@ namespace WMAExcel
                     var vpos = ParseVertexPos(obj.Position);
                     item.pos = PlayItemPos.OneOfCount;
                     item.posOther = vpos;
+                    // posOther must start from 0. The data given in the file starts with 1
+                    if (item.pos > 0)
+                        item.posOther--; 
                     item.posCount = totalVtx;
                     item.posDistanceCm = radius;
                     // todo: rotation for the position angle?

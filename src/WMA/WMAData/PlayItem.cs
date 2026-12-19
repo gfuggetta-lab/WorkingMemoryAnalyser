@@ -19,11 +19,14 @@ namespace WMAData
         public PlayItemPos pos = PlayItemPos.Undefined;
         public double posDistanceCm;
         public double lineWidthCm;
-        public int posOther;
+        // the value from [0..posCount-1]. In excel file it's usually written as 1,2,3.
+        // but for consistency it's subtracted 1.
+        public int posOther; 
         public int posCount;
         public double posOffsetXCm;
         public double posOffsetYCm;
         public double angleOfsRad; // offset angle in radians
+        public double posDir = 1.0; // -1 - clockwise, 1 - counter-clockwise (default)
 
         public int imageId; // used only for ImageById
         public string imageName; // used only by ImageByName
