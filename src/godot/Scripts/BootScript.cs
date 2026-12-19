@@ -1104,7 +1104,6 @@ void fragment() {
         // record Reaction Time  between response event and time t1 taken immediately after s4 render command is sent;
         result.responseTimeMs = (int)(Time.GetTicksMsec() - s4start); // Time.curr
         result.response_onsetTime = (int)(Time.GetTicksMsec() - timeOfExperimentStart);
-        result.OnSetTime("response", result.response_onsetTime);
     }
 
     public void TogglePause()
@@ -1191,7 +1190,6 @@ void fragment() {
         {
             result.responseTimeMs = (int)(Time.GetTicksMsec() - s4start);
             result.response_onsetTime = (int)(Time.GetTicksMsec() - timeOfExperimentStart);
-            result.OnSetTime("response", result.response_onsetTime);
         }
     }
 
