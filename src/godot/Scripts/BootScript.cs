@@ -13,7 +13,6 @@ using WMAFiles;
 //using ConfigFile = WMAFiles.ConfigFile;
 using static godot.WMAUtils;
 using static godot.GodotUtils;
-using LufaUSB;
 
 public partial class BootScript : Node2D
 {
@@ -109,32 +108,6 @@ public partial class BootScript : Node2D
         return result;
     }
 
-    private IAsyncExperimentNotifier PrepareNotifier()
-    {
-        string port = ExperimentShared.Settings.NotificationSerialPort;
-        if (string.IsNullOrWhiteSpace(port))
-        {
-            return new NothingNotifier();
-        }
-
-        try
-        {
-            var l = new LufaNotifier(port);
-            l.Logger = (string msg) =>
-            {
-                log($"Lufa: {msg}");
-            };
-            return l;
-        } 
-        catch(Exception x)
-        {
-            log("failed to create a USB notifier");
-            log(x);
-            // todo: return null, and let the higher code to take care of the issue
-            return new NothingNotifier();
-        }
-    }
-
     public override void _ExitTree()
     {
         (notifier as IDisposable)?.Dispose();
@@ -175,8 +148,10 @@ public partial class BootScript : Node2D
         if (sectionInfo != null)
             sectionInfo.Visible = ExperimentShared.Settings.ShowSectionInfo;
 
-        notifier = PrepareNotifier();
-
+        notifier = ExperimentShared.notifier;
+        if (notifier == null)
+            // allocating notifier object, so if it's used later, nothing crashes
+            notifier = new NothingNotifier();
 
         //exam = new Configuration(new GodotMSLogger());
 
@@ -234,15 +209,25 @@ public partial class BootScript : Node2D
 
         bool schResult = examData.SchedulePlaylist(tm, playList, out trialCount);
         log($"loaded: {inpNum}; schedule: {schResult}; trials: {trialCount}");
-        var triggerConfig = new NotifierUIConfig
+
+        bool needUI = true;
+        if (notifier is IUIAwareNotifier ui)
+            needUI = ui.isUIPrepNeeded();
+
+        if (needUI)
         {
-            durationMs = ExperimentShared.Settings.TriggerDurationMs,
-            sizeCm = ExperimentShared.Settings.TriggerSizeCm,
-            offsetXCm = NotifierUIConfig.left.offsetXCm,
-            offsetYCm = NotifierUIConfig.left.offsetYCm
-        };
-        playList.AddOffsetMarkers(ExperimentShared.Settings.OffsetTimeMarker);
-        playList.AddNotfierUI(triggerConfig, ExperimentShared.Settings.PreparationTimeMs);
+            log($"adding notifier preparation instructions");
+            var triggerConfig = new NotifierUIConfig
+            {
+                durationMs = ExperimentShared.Settings.TriggerDurationMs,
+                sizeCm = ExperimentShared.Settings.TriggerSizeCm,
+                offsetXCm = NotifierUIConfig.left.offsetXCm,
+                offsetYCm = NotifierUIConfig.left.offsetYCm
+            };
+            playList.AddOffsetMarkers(ExperimentShared.Settings.OffsetTimeMarker);
+            playList.AddNotfierUI(triggerConfig, ExperimentShared.Settings.PreparationTimeMs);
+        }
+
 
         //exam.Schedule(tm, trials, pauses, playList);
         //curTrial = trials[0];

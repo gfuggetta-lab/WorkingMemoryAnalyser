@@ -1,7 +1,9 @@
-using Godot;
-using WMAData;
 using godot.Scripts;
+using Godot;
+using LufaUSB;
 using Microsoft.Extensions.Logging;
+using System;
+using WMAData;
 
 public partial class ExperimentShared : Node
 {
@@ -21,6 +23,8 @@ public partial class ExperimentShared : Node
     // the flag is set to true, if we pass all the screens as expected
     // the flag would be false, if launched some scene via Godot editor
     public static bool IsInitialized = false;
+
+    public static IAsyncExperimentNotifier notifier = null;
 
     private static ILogger logger;
 
@@ -50,4 +54,30 @@ public partial class ExperimentShared : Node
         if (data == null)
             data = ExperimentData.Start();
     }
+
+    public static IAsyncExperimentNotifier PrepareNotifier()
+    {
+        string port = ExperimentShared.Settings.NotificationSerialPort;
+        if (string.IsNullOrWhiteSpace(port))
+        {
+            return new NothingNotifier();
+        }
+
+        try
+        {
+            var l = new LufaNotifier(port);
+            l.Logger = (string msg) =>
+            {
+                logToLogger($"Lufa: {msg}");
+            };
+            return l;
+        }
+        catch (Exception x)
+        {
+            logToLogger("failed to create a USB notifier");
+            logToLogger(x.Message);
+            return null; // new NothingNotifier();
+        }
+    }
+
 }

@@ -153,6 +153,10 @@ public partial class ParticipantAndExamDataBinder : Control
             return;
         }
 
+        ExperimentShared.notifier = ExperimentShared.PrepareNotifier();
+        // todo: if notifier is null, prompt a user, if they want to continue
+        // without a notifier, or cancel.
+
         MoveWindowToSelectedMonitor();
         EmitSignal(SignalName.dataReceived);
         nextSceneLoader?.LoadScene();
