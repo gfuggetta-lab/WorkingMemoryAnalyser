@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace WMAData
 {
-    public class NothingNotifier : IAsyncExperimentNotifier
+    public class NothingNotifier : IAsyncExperimentNotifier, IUIAwareNotifier
     {
         public bool WantUI = false;
         public bool isUIPrepNeeded()

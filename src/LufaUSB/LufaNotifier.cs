@@ -55,11 +55,6 @@ namespace LufaUSB
             Logger?.Invoke(s);
         }
 
-        public bool isUIPrepNeeded()
-        {
-            return true;
-        }
-
         public async Task StartTrial(CancellationToken cancel)
         {
             await write($"X", cancel);
