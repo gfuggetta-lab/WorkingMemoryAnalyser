@@ -8,6 +8,9 @@ namespace WMAExcel
     public class ExcelTrialRow
     {
         public Dictionary<string, string> data = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        
+        // data w/o name association. It's used in the reporting only
+        public List<string> dataList = new List<string>();
 
         public List<ExcelTrialObject> objects = null;
         // it keeps an array because of the "conditions"!!!

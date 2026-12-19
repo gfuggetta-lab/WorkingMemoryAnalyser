@@ -383,6 +383,7 @@ namespace WMAExcel
                         hasValue = true;
 
                     trial.data[name] = value;
+                    trial.dataList.Add(value);
                 }
 
                 if (hasValue)

@@ -111,6 +111,20 @@ namespace WMAExcel
             AppendField(displayType);
             AppendField(observerNo);
 
+            
+            int wt = endTrialData.dataList.Count;
+            wt = Math.Min(wt, trialColumns.Count);
+            for (int i = 0; i < wt; i++)
+            {
+                AppendField(endTrialData.dataList[i]);
+            }
+
+            while (wt < trialColumns.Count) // this loop should never happen!
+            {
+                AppendField("");
+                wt++;
+            }
+
             AppendField(res.observedDataResponseRecord);
             AppendField(res.observedDataCorrectResponseRecord);
             AppendField(res.responseTimeMs);
