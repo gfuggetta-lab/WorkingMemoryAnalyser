@@ -305,6 +305,8 @@ namespace WMAExcel
                 dst.Overview = "";
         }
 
+        // Parses the input data sheet.
+        // The trial data list must be preceeded by "// Start trial sequence" cell
         public static void ParseInputData(ISheet source, ExcelInputData dst, ILogger log = null)
         {
             SheetReader rdr = new SheetReader(source);
@@ -566,5 +568,17 @@ namespace WMAExcel
                 rr[i] = rr[i].Trim();
             return rr;
         }
+
+        // colum name: "meaning (comment)" -> "meaning"
+        public static string ColumnNameNormalize(string cl)
+        {
+            if (string.IsNullOrWhiteSpace(cl))
+                return string.Empty;
+            int i = cl.IndexOf("(");
+            if (i >= 0)
+                cl = cl.Substring(0, i);
+            return cl.Trim();
+        }
     }
+
 }

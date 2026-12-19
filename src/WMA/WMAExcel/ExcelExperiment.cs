@@ -507,7 +507,6 @@ namespace WMAExcel
                         item.posOther--; 
                     item.posCount = totalVtx;
                     item.posDistanceCm = radius;
-                    // todo: rotation for the position angle?
                 }
                 return item;
             }
@@ -586,10 +585,6 @@ namespace WMAExcel
                         DegToCmSize(obj.Size), 
                         clr, timeOfs, duration);
                 }
-
-
-    
-
                 return result;
             }
         }

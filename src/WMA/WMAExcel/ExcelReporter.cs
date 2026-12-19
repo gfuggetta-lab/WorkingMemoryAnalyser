@@ -75,7 +75,7 @@ namespace WMAExcel
             AppendField("session_no");
             for (int i = 0; i < trialColumns.Count; i++)
             {
-                AppendField(trialColumns[i]);
+                AppendField(Utils.ColumnNameNormalize(trialColumns[i]));
             }
             AppendLine();
         }
