@@ -146,6 +146,14 @@ namespace godot
         {
             logMethod(message);
         }
+        public static void log(Exception x)
+        {
+            while (x != null)
+            {
+                logMethod(x.Message);
+                x = x.InnerException;
+            }
+        }
 
         public static bool AddPhysicalKeyToAction(string actionName, string keyText)
         {

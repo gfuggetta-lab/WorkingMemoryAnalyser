@@ -117,12 +117,22 @@ public partial class BootScript : Node2D
             return new NothingNotifier();
         }
 
-        var l = new LufaNotifier(port);
-        l.Logger = (string msg) =>
+        try
         {
-            log($"Lufa: {msg}");
-        };
-        return l;
+            var l = new LufaNotifier(port);
+            l.Logger = (string msg) =>
+            {
+                log($"Lufa: {msg}");
+            };
+            return l;
+        } 
+        catch(Exception x)
+        {
+            log("failed to create a USB notifier");
+            log(x);
+            // todo: return null, and let the higher code to take care of the issue
+            return new NothingNotifier();
+        }
     }
 
     public override void _ExitTree()
