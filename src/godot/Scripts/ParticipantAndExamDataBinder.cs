@@ -74,6 +74,16 @@ public partial class ParticipantAndExamDataBinder : Control
             notifierFailureDialog.Confirmed += ContinueWithoutNotifier;
             notifierFailureDialog.Canceled += CancelNotifierStart;
             notifierFailureDialog.CloseRequested += CancelNotifierStart;
+            var ok = notifierFailureDialog.GetOkButton();
+            var cancel = notifierFailureDialog.GetCancelButton();
+
+            float width = Mathf.Max(
+                ok.GetCombinedMinimumSize().X,
+                cancel.GetCombinedMinimumSize().X);
+
+            width *= 1.2f;
+            // AcceptDialog reapplies this theme constant to its buttons on popup and resize.
+            notifierFailureDialog.AddThemeConstantOverride("buttons_min_width", Mathf.CeilToInt(width));
         }
 
         UpdateData();
