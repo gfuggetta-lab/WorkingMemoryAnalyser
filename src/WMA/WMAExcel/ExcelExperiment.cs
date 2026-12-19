@@ -305,6 +305,18 @@ namespace WMAExcel
                 return (deg * (Math.PI / 180.0)) * distanceCm;
             }
 
+
+            public static double GetAngleRadFromVtxCount(int vtxCount)
+            {
+                switch(vtxCount)
+                {
+                    case 2:
+                        return -Math.PI / 4;
+                    default:
+                        return 0.0;
+                }
+            }
+
             static readonly PlayItemCond[] itcnd = new PlayItemCond[] 
             { 
                 PlayItemCond.Correct, 
@@ -352,6 +364,8 @@ namespace WMAExcel
                 {
                     var lvl = evInp.levels[lidx];
                     int totalVtx = lvl.VertCount;
+                    double offsetAngle = 0.0;
+                    
                     double radius = DegToCmSize(Convert.ToDouble(lvl.EccentriciyDeg));
 
                     for (int i = 1; i <= lvl.ObjCount; i++)
@@ -382,7 +396,10 @@ namespace WMAExcel
                             var st = AllocItem(objArr[0], duration, timeOfs);
                             st = PositionItem(st, objArr[0], totalVtx, radius);
                             if (st != null)
+                            {
                                 st.cond = forceCond;
+                                st.angleOfsRad = offsetAngle;
+                            }
                         }
                     }
                 }

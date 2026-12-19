@@ -23,6 +23,7 @@ namespace WMAData
         public int posCount;
         public double posOffsetXCm;
         public double posOffsetYCm;
+        public double angleOfsRad; // offset angle in radians
 
         public int imageId; // used only for ImageById
         public string imageName; // used only by ImageByName
