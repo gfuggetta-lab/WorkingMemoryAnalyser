@@ -1,0 +1,136 @@
+﻿using Org.BouncyCastle.Utilities.Encoders;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Globalization;
+using System.Text;
+using WMAData;
+
+namespace WMAExcel
+{
+    public class ExcelReporter : IResultReport
+    {
+        public static CultureInfo UK_Format = new CultureInfo("en-GB");
+        StringBuilder text = new StringBuilder();
+
+        private int constant_error_time;
+
+        public string experimentName = "";
+        public string currentDate = "";
+        public string currentTime = "";
+
+        // The selected Trial Order number (X from the "InputData_X" file name)
+        // <= 0 - means okay to randomly select the proper one!
+        public int trialOrderFileNo = 0;
+
+        public string participantID = "";
+        public string age = "";
+        public string sex = "";
+        public string handedness = "";
+        public string displayType = "";
+        // Added for WriteTrial: Pascal writes observerNo from a global variable.
+        public int observerNo;
+
+        public ExcelReporter(ExcelExperiment expData)
+        {
+            SetExcelData(expData.cfg);
+        }
+        
+        public void SetExcelData(ExcelConfig cfg)
+        {
+            int.TryParse(cfg.RT_constant_error_ms, out constant_error_time);
+
+            AppendLine("Experiment:", "");
+            AppendLine("N_trials_before_pause_training:", cfg.N_trials_before_pause_training);
+            //AppendLine("N_trials_before_pause_main:", cfg.N_trials_before_pause_main);
+            AppendLine("Instructions_ODD_participants:", cfg.Instructions_ODD_participants);
+            AppendLine("Instructions_EVEN_participants:", cfg.Instructions_EVEN_participants);
+            //AppendLine("Pause_background_circle_colour:\t", FormatColor(cfg.Pause_background_circle_colour));
+            //AppendLine("Run_background_circle_colour:\t", FormatColor(cfg.backgroundCircleColor));
+            //AppendLine("Fixation_colour:\t", FormatColor(cfg.Fixation_colour));
+            //AppendLine("Placeholders_colour:\t", FormatColor(cfg.Placeholders_colour));
+            //AppendLine("Incorrect_feedback_colour:\t", FormatColor(cfg.Incorrect_feedback_colour));
+            //AppendLine("Correct_feedback_colour:\t", FormatColor(cfg.Correct_feedback_colour));
+        }
+
+
+        public void SetExperiment(ExperimentData exp)
+        {
+            experimentName = exp.ExperimentName;
+            currentDate = exp.TimeStamp.ToString(UK_Format.DateTimeFormat.ShortDatePattern, UK_Format.DateTimeFormat);
+            currentTime = exp.TimeStamp.ToString(UK_Format.DateTimeFormat.ShortTimePattern, UK_Format.DateTimeFormat);
+            //trialOrderFileNo = exp.tria
+            participantID = exp.ParticipantId;
+            age = exp.Age;
+            sex = exp.Sex;
+            handedness = exp.Handedness;
+            trialOrderFileNo = exp.TrialOrderNum;
+            displayType = exp.DisplayType;
+        }
+        
+        public void ExcelTrialEnded(ExcelTrialRow endTrialData, TrialResults res)
+        {
+            if (endTrialData == null)
+                return;
+
+            AppendField(experimentName);
+            AppendField(currentDate);
+            AppendField(currentTime);
+            AppendField(trialOrderFileNo);
+            AppendField(participantID);
+            AppendField(age);
+            AppendField(sex);
+            AppendField(handedness);
+            AppendField(displayType);
+            AppendField(observerNo);
+
+            AppendField(res.observedDataResponseRecord);
+            AppendField(res.observedDataCorrectResponseRecord);
+            AppendField(res.responseTimeMs);
+
+            // RT_ms_minus_constant_error
+            if (res.observedDataResponseRecord < 0)
+                AppendField(-1);
+            else
+                AppendField(res.responseTimeMs - constant_error_time);
+
+            // AppendField(res.s1_onsetTime);
+            // AppendField(res.s2_onsetTime);
+            // AppendField(res.s3_onsetTime);
+            // AppendField(res.TMS_onsetTime);
+            // AppendField(res.s4_onsetTime);
+            // AppendField(res.response_onsetTime);
+            // AppendField(res.feedback_onsetTime);
+            // AppendField(res.blank_onsetTime);
+            AppendField(res.isRuinedTrial);
+
+
+            text.AppendLine();
+
+        }
+
+        public void TrialEnded(object endTrialData, TrialResults res)
+        {
+            ExcelTrialEnded(endTrialData as ExcelTrialRow, res);
+        }
+
+        public void WriteToFile(string fileName)
+        {
+            var repText = text.ToString();
+            File.WriteAllText(fileName, repText);
+        }
+
+        private void AppendField(object value)
+        {
+            text.Append(value);
+            text.Append('\t');
+        }
+        private void AppendLine(string name, object value)
+        {
+            text.Append(name);
+            text.Append('\t');
+            text.Append(value);
+            text.AppendLine();
+        }
+    }
+}

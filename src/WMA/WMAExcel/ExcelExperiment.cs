@@ -279,6 +279,7 @@ namespace WMAExcel
                         nx = "";
                     sch.ScheduleEvent(t, nm, ref timeOfs, nx);
                 }
+                playList.EndTrial("", timeOfs, t);
             }
             return true;
         }
@@ -598,7 +599,7 @@ namespace WMAExcel
 
         public IResultReport PrepareReport()
         {
-            return null;
+            return new ExcelReporter(this);
         }
 
     }
