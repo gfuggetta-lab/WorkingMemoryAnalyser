@@ -449,7 +449,9 @@ namespace WMAExcel
                     }
                 }
 
-                dst.StartSection(evName, timeOfs, duration);
+                var sctStart = dst.StartSection(evName, timeOfs, duration);
+                int.TryParse(evTr.Marker, out sctStart.markerValue);
+
                 if (wantResponse)
                 {
                     var r = dst.ReadResponse(timeOfs, duration);
