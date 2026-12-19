@@ -33,11 +33,40 @@ public partial class ExperimentShared : Node
         logger.LogInformation(msg);
     }
 
+    private class WithGodotLogger : ILogger
+    {
+        private ILogger dst;
+        public WithGodotLogger(ILogger dst)
+        {
+            this.dst = dst;
+        }
+        public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception?, string> formatter)
+        {
+            GD.Print(formatter(state, exception));
+            dst.Log(logLevel, eventId, state, exception, formatter);
+        }
+
+        public bool IsEnabled(LogLevel logLevel)
+        {
+            return dst.IsEnabled(logLevel);
+        }
+        public IDisposable? BeginScope<TState>(TState state) 
+        {
+            return dst.BeginScope(state);
+        }
+    }
+
+
+
     public override void _EnterTree()
     {
         Settings.Load();
         AppLogging.Configure(ProjectSettings.GlobalizePath("user://logs"));
         logger = AppLogging.CreateLogger("wma");
+
+        if (OS.HasFeature("editor"))
+            logger = new WithGodotLogger(logger);
+
         godot.WMAUtils.SetLogMethod(logToLogger);
         logger.LogInformation("----------------------------------------------------------------------");
         logger.LogInformation("Application started.");
