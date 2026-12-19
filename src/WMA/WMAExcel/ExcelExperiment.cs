@@ -269,6 +269,7 @@ namespace WMAExcel
             {
                 var t = inp.Trials[tidx];
                 t.Populate();
+                playList.StartTrial($"trial {tidx}", timeOfs);
                 for (int i = 0; i < seqList.Count; i++)
                 {
                     var nm = seqList[i];
