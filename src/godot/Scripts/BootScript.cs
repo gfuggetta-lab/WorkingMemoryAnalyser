@@ -525,10 +525,10 @@ public partial class BootScript : Node2D
         {
             Code = @"shader_type canvas_item;
 void fragment() {
-	vec2 centered_uv = UV - vec2(0.5);
-	if (dot(centered_uv, centered_uv) > 0.25) {
-		discard;
-	}
+    vec2 centered_uv = UV - vec2(0.5);
+    if (dot(centered_uv, centered_uv) > 0.25) {
+        discard;
+    }
 }"
         };
         return videoCircleMaskShader;
@@ -927,8 +927,6 @@ void fragment() {
                     continue;
                 }
             }
-            log($"RAD offset: {itm.angleOfsRad}; count={itm.posCount}");
-
             var pos = GetPos(itm.pos, cpos, itm.posDistanceCm * cmToPix, itm.posOther, itm.posCount
                 , viewrect
                 , itm.posOffsetXCm * cmToPix
