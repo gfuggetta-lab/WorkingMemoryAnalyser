@@ -31,13 +31,21 @@ namespace WMAExcel
         // Added for WriteTrial: Pascal writes observerNo from a global variable.
         public int observerNo;
 
-        public ExcelReporter(ExcelExperiment expData)
+        List<string> trialColumns = new List<string>();
+
+        public ExcelReporter(ExcelConfig cfg, ExcelInputData inputData)
         {
-            SetExcelData(expData.cfg);
+            // The "configuration file" and the selected "InputData_X" sheet
+            SetExcelData(cfg, inputData);
         }
         
-        public void SetExcelData(ExcelConfig cfg)
+        public void SetExcelData(ExcelConfig cfg, ExcelInputData trials)
         {
+            if (trials != null)
+            {
+                trialColumns.AddRange(trials.TrialDataNames);
+            }
+
             int.TryParse(cfg.RT_constant_error_ms, out constant_error_time);
 
             AppendLine("Experiment:", "");
@@ -51,6 +59,25 @@ namespace WMAExcel
             //AppendLine("Placeholders_colour:\t", FormatColor(cfg.Placeholders_colour));
             //AppendLine("Incorrect_feedback_colour:\t", FormatColor(cfg.Incorrect_feedback_colour));
             //AppendLine("Correct_feedback_colour:\t", FormatColor(cfg.Correct_feedback_colour));
+            AppendLine();
+
+            AppendLine();
+            AppendField("Experiment");
+            AppendField("Date");
+            AppendField("Start_Time");
+            AppendField("Trial_Order_File_No");
+            AppendField("ParticipantID");
+            AppendField("Age");
+            AppendField("sex");
+            AppendField("Handedness");
+            AppendField("Display_Type");
+            AppendField("Observer_number");
+            AppendField("session_no");
+            for (int i = 0; i < trialColumns.Count; i++)
+            {
+                AppendField(trialColumns[i]);
+            }
+            AppendLine();
         }
 
 
@@ -124,6 +151,10 @@ namespace WMAExcel
         {
             text.Append(value);
             text.Append('\t');
+        }
+        private void AppendLine()
+        {
+            text.AppendLine();
         }
         private void AppendLine(string name, object value)
         {

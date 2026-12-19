@@ -600,7 +600,10 @@ namespace WMAExcel
 
         public IResultReport PrepareReport()
         {
-            return new ExcelReporter(this);
+            if (!inputDataLk.TryGetValue(inputDataNum, out var inp))
+                return null;
+
+            return new ExcelReporter(cfg, inp);
         }
 
     }
