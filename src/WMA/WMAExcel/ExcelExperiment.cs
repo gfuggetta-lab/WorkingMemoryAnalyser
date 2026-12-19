@@ -312,6 +312,10 @@ namespace WMAExcel
                 double res = Math.PI / 4;
                 switch (vtxCount)
                 {
+                    case 0:
+                    case 1:
+                        // one vertex on top
+                        return res; 
                     case 2:
                     case 4:
                     case 6:
