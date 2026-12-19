@@ -1,8 +1,8 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://86cm12xqernt"]
 
-[ext_resource type="Script" path="res://Scripts/SettingsScreen.cs" id="1"]
+[ext_resource type="Script" uid="uid://b7jnkbp4nxpo0" path="res://Scripts/SettingsScreen.cs" id="1"]
 
-[node name="Settings" type="Control" node_paths=PackedStringArray("DisplayInfoCheckBox", "SectionInfoCheckBox", "SerialPortOption", "TriggerDurationInput", "TriggerSizeInput", "PreparationTimeInput", "OffsetTimeMarkerInput", "SaveErrorLabel")]
+[node name="Settings" type="Control" unique_id=1853986775 node_paths=PackedStringArray("DisplayInfoCheckBox", "SectionInfoCheckBox", "SerialPortOption", "TriggerDurationInput", "TriggerSizeInput", "PreparationTimeInput", "OffsetTimeMarkerInput", "SaveErrorLabel")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,7 +19,7 @@ PreparationTimeInput = NodePath("Margin/Center/Options/PreparationTime/Value")
 OffsetTimeMarkerInput = NodePath("Margin/Center/Options/OffsetTimeMarker/Value")
 SaveErrorLabel = NodePath("Margin/Center/Options/SaveError")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=114962666]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,7 +29,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.12, 0.12, 0.12, 1)
 
-[node name="Margin" type="MarginContainer" parent="."]
+[node name="Margin" type="MarginContainer" parent="." unique_id=388133662]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -41,37 +41,37 @@ theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="Center" type="CenterContainer" parent="Margin"]
+[node name="Center" type="CenterContainer" parent="Margin" unique_id=605257595]
 layout_mode = 2
 
-[node name="Options" type="VBoxContainer" parent="Margin/Center"]
+[node name="Options" type="VBoxContainer" parent="Margin/Center" unique_id=146425151]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="Title" type="Label" parent="Margin/Center/Options"]
+[node name="Title" type="Label" parent="Margin/Center/Options" unique_id=75382453]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Settings"
 
-[node name="DisplayInfo" type="CheckBox" parent="Margin/Center/Options"]
+[node name="DisplayInfo" type="CheckBox" parent="Margin/Center/Options" unique_id=943502038]
 layout_mode = 2
 button_pressed = true
-text = "DisplayInfo"
+text = "Show Monitor Information"
 
-[node name="SectionInfo" type="CheckBox" parent="Margin/Center/Options"]
+[node name="SectionInfo" type="CheckBox" parent="Margin/Center/Options" unique_id=2100001626]
 layout_mode = 2
 button_pressed = true
-text = "SectionInfo"
+text = "Show Currect Section"
 
-[node name="NotificationPort" type="VBoxContainer" parent="Margin/Center/Options"]
+[node name="NotificationPort" type="VBoxContainer" parent="Margin/Center/Options" unique_id=890368628]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Label" type="Label" parent="Margin/Center/Options/NotificationPort"]
+[node name="Label" type="Label" parent="Margin/Center/Options/NotificationPort" unique_id=1720296646]
 layout_mode = 2
 text = "Notification device serial port"
 
-[node name="SerialPort" type="OptionButton" parent="Margin/Center/Options/NotificationPort"]
+[node name="SerialPort" type="OptionButton" parent="Margin/Center/Options/NotificationPort" unique_id=279352069]
 custom_minimum_size = Vector2(260, 36)
 layout_mode = 2
 selected = 0
@@ -79,31 +79,30 @@ item_count = 1
 popup/item_0/text = "None"
 popup/item_0/id = 0
 
-[node name="TriggerDuration" type="VBoxContainer" parent="Margin/Center/Options"]
+[node name="TriggerDuration" type="VBoxContainer" parent="Margin/Center/Options" unique_id=1501780030]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Label" type="Label" parent="Margin/Center/Options/TriggerDuration"]
+[node name="Label" type="Label" parent="Margin/Center/Options/TriggerDuration" unique_id=918055113]
 layout_mode = 2
 text = "Trigger duration (ms)"
 
-[node name="Value" type="SpinBox" parent="Margin/Center/Options/TriggerDuration"]
+[node name="Value" type="SpinBox" parent="Margin/Center/Options/TriggerDuration" unique_id=1653352323]
 custom_minimum_size = Vector2(260, 36)
 layout_mode = 2
 min_value = 1.0
 max_value = 2147483647.0
-step = 1.0
 value = 30.0
 
-[node name="TriggerSize" type="VBoxContainer" parent="Margin/Center/Options"]
+[node name="TriggerSize" type="VBoxContainer" parent="Margin/Center/Options" unique_id=1887953286]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Label" type="Label" parent="Margin/Center/Options/TriggerSize"]
+[node name="Label" type="Label" parent="Margin/Center/Options/TriggerSize" unique_id=1957425602]
 layout_mode = 2
 text = "Trigger size (cm)"
 
-[node name="Value" type="SpinBox" parent="Margin/Center/Options/TriggerSize"]
+[node name="Value" type="SpinBox" parent="Margin/Center/Options/TriggerSize" unique_id=1065130179]
 custom_minimum_size = Vector2(260, 36)
 layout_mode = 2
 min_value = 0.01
@@ -112,46 +111,41 @@ step = 0.01
 value = 1.0
 allow_greater = true
 
-[node name="PreparationTime" type="VBoxContainer" parent="Margin/Center/Options"]
+[node name="PreparationTime" type="VBoxContainer" parent="Margin/Center/Options" unique_id=1948823624]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Label" type="Label" parent="Margin/Center/Options/PreparationTime"]
+[node name="Label" type="Label" parent="Margin/Center/Options/PreparationTime" unique_id=110514227]
 layout_mode = 2
 text = "Preparation Time (ms)"
 
-[node name="Value" type="SpinBox" parent="Margin/Center/Options/PreparationTime"]
+[node name="Value" type="SpinBox" parent="Margin/Center/Options/PreparationTime" unique_id=1576233172]
 custom_minimum_size = Vector2(260, 36)
 layout_mode = 2
-min_value = 0.0
 max_value = 2147483647.0
-step = 1.0
 value = 20.0
 
-[node name="OffsetTimeMarker" type="VBoxContainer" parent="Margin/Center/Options"]
+[node name="OffsetTimeMarker" type="VBoxContainer" parent="Margin/Center/Options" unique_id=1029696683]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="Label" type="Label" parent="Margin/Center/Options/OffsetTimeMarker"]
+[node name="Label" type="Label" parent="Margin/Center/Options/OffsetTimeMarker" unique_id=879722587]
 layout_mode = 2
 text = "Offset Time Marker"
 
-[node name="Value" type="SpinBox" parent="Margin/Center/Options/OffsetTimeMarker"]
+[node name="Value" type="SpinBox" parent="Margin/Center/Options/OffsetTimeMarker" unique_id=2129433314]
 custom_minimum_size = Vector2(260, 36)
 layout_mode = 2
-min_value = 0.0
 max_value = 255.0
-step = 1.0
-value = 0.0
 
-[node name="SaveError" type="Label" parent="Margin/Center/Options"]
+[node name="SaveError" type="Label" parent="Margin/Center/Options" unique_id=210437347]
 visible = false
 custom_minimum_size = Vector2(240, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.5, 0.5, 1)
 autowrap_mode = 3
 
-[node name="Close" type="Button" parent="Margin/Center/Options"]
+[node name="Close" type="Button" parent="Margin/Center/Options" unique_id=583003740]
 custom_minimum_size = Vector2(100, 40)
 layout_mode = 2
 size_flags_horizontal = 8
