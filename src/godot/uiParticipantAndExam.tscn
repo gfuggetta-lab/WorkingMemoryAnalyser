@@ -10,7 +10,7 @@
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ys0ht"]
 bg_color = Color(0.2509804, 0.2509804, 0.2509804, 1)
 
-[node name="uiParticipantAndExam" type="Control" unique_id=1922825012 node_paths=PackedStringArray("ageInput", "sexInput", "handednessInput", "monitorsGroup", "overviewText", "enableButton", "selectExperimentButton", "experimentDirectoryDialog", "aboutButton", "configureButton", "aboutDialog", "nextSceneLoader", "trialNumber")]
+[node name="uiParticipantAndExam" type="Control" unique_id=1922825012 node_paths=PackedStringArray("ageInput", "sexInput", "handednessInput", "monitorsGroup", "overviewText", "enableButton", "selectExperimentButton", "experimentDirectoryDialog", "aboutButton", "configureButton", "aboutDialog", "notifierFailureDialog", "nextSceneLoader", "trialNumber")]
 custom_minimum_size = Vector2(836, 503)
 layout_mode = 3
 anchors_preset = 15
@@ -31,6 +31,7 @@ aboutButton = NodePath("FormPanel/btnAbout")
 configureButton = NodePath("FormPanel/btnConfigure")
 configurationScene = ExtResource("6_config")
 aboutDialog = NodePath("AboutDialog")
+notifierFailureDialog = NodePath("NotifierFailureDialog")
 nextSceneLoader = NodePath("ToInstructions")
 trialNumber = NodePath("FormPanel/MarginContainer/vboxPersonAndExam/hboxExamTrialSess/vboxTrialNum/cmbInputFile")
 
@@ -2720,6 +2721,15 @@ file_mode = 0
 access = 2
 filters = PackedStringArray("Configuration.txt;Experiment configuration text file;text/plain", "*.xlsx;Microsoft Excel experiment description file;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 use_native_dialog = true
+
+[node name="NotifierFailureDialog" type="ConfirmationDialog" parent="." unique_id=746115132]
+title = "Lufa USB not unavailable"
+initial_position = 2
+size = Vector2i(520, 160)
+ok_button_text = "Continue"
+dialog_text = "Lufa USB is not available or misconfigured.
+Would you like to continue without it?"
+cancel_button_text = "Stop"
 
 [node name="AboutDialog" type="AcceptDialog" parent="." unique_id=1059167245]
 title = "About"

@@ -20,6 +20,7 @@ public partial class ParticipantAndExamDataBinder : Control
     [Export] public Button configureButton;
     [Export] public PackedScene configurationScene;
     [Export] public AcceptDialog aboutDialog;
+    [Export] public ConfirmationDialog notifierFailureDialog;
     [Export] public SceneLoad nextSceneLoader;
 
 
@@ -33,6 +34,7 @@ public partial class ParticipantAndExamDataBinder : Control
     private readonly Dictionary<BaseButton, ConnectedMonitor> monitorByButton = new Dictionary<BaseButton, ConnectedMonitor>();
     private ConnectedMonitor selectedMonitor;
     private SettingsScreen settingsScreen;
+    private bool awaitingNotifierDecision;
 
     [Signal]
     public delegate void dataReceivedEventHandler();
@@ -66,6 +68,13 @@ public partial class ParticipantAndExamDataBinder : Control
 
         if (configureButton != null)
             configureButton.Pressed += ShowConfiguration;
+
+        if (notifierFailureDialog != null)
+        {
+            notifierFailureDialog.Confirmed += ContinueWithoutNotifier;
+            notifierFailureDialog.Canceled += CancelNotifierStart;
+            notifierFailureDialog.CloseRequested += CancelNotifierStart;
+        }
 
         UpdateData();
     }
@@ -147,6 +156,9 @@ public partial class ParticipantAndExamDataBinder : Control
 
     public void BeginExperiment()
     {
+        if (awaitingNotifierDecision)
+            return;
+
         if (!UpdateDataAndVerify())
         {
             EmitSignal(SignalName.dataIncomplete);
@@ -154,9 +166,37 @@ public partial class ParticipantAndExamDataBinder : Control
         }
 
         ExperimentShared.notifier = ExperimentShared.PrepareNotifier();
-        // todo: if notifier is null, prompt a user, if they want to continue
-        // without a notifier, or cancel.
+        if (ExperimentShared.notifier == null)
+        {
+            awaitingNotifierDecision = true;
+            if (enableButton != null) enableButton.Disabled = true;
+            notifierFailureDialog.PopupCentered();
+            return;
+        }
 
+        ContinueExperiment();
+    }
+
+    private void ContinueWithoutNotifier()
+    {
+        if (!awaitingNotifierDecision)
+            return;
+
+        awaitingNotifierDecision = false;
+        ExperimentShared.notifier = new WMAData.NothingNotifier();
+        ContinueExperiment();
+    }
+
+    private void CancelNotifierStart()
+    {
+        awaitingNotifierDecision = false;
+        notifierFailureDialog.Hide();
+        UpdateData();
+        enableButton?.GrabFocus();
+    }
+
+    private void ContinueExperiment()
+    {
         MoveWindowToSelectedMonitor();
         EmitSignal(SignalName.dataReceived);
         nextSceneLoader?.LoadScene();
