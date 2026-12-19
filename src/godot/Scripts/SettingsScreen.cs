@@ -29,11 +29,20 @@ public partial class SettingsScreen : Control
 
     private void PopulateSerialPorts()
     {
+        string selectedPort = ExperimentShared.Settings.NotificationSerialPort;
         SerialPortOption.Clear();
         SerialPortOption.AddItem("None");
         SerialPortOption.SetItemMetadata(0, "");
-        string selectedPort = ExperimentShared.Settings.NotificationSerialPort;
+        SerialPortOption.AddItem("Virtual");
+        SerialPortOption.SetItemMetadata(-1, "Virtual");
         int selectedIndex = 0;
+        bool found = false;
+        if (string.Compare(selectedPort, "virtual", true) == 0)
+        {
+            found = true;
+            selectedIndex = 1;
+        }
+
 
         try
         {
@@ -45,7 +54,10 @@ public partial class SettingsScreen : Control
                 SerialPortOption.AddItem(port);
                 SerialPortOption.SetItemMetadata(index, port);
                 if (string.Equals(port, selectedPort, StringComparison.OrdinalIgnoreCase))
+                {
                     selectedIndex = index;
+                    found = true;
+                }
             }
         }
         catch (Exception exception)
@@ -53,7 +65,7 @@ public partial class SettingsScreen : Control
             GD.PushWarning($"Unable to enumerate serial ports: {exception.Message}");
         }
 
-        if (!string.IsNullOrEmpty(selectedPort) && selectedIndex == 0)
+        if (!string.IsNullOrEmpty(selectedPort) && (!found))
         {
             selectedIndex = SerialPortOption.ItemCount;
             SerialPortOption.AddItem($"{selectedPort} (unavailable)");

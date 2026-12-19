@@ -58,6 +58,10 @@ public partial class ExperimentShared : Node
     public static IAsyncExperimentNotifier PrepareNotifier()
     {
         string port = ExperimentShared.Settings.NotificationSerialPort;
+        if (string.Compare(port, "virtual", true) == 0)
+        {
+            return new NothingNotifier { WantUI = true };
+        }
         if (string.IsNullOrWhiteSpace(port))
         {
             return new NothingNotifier();
