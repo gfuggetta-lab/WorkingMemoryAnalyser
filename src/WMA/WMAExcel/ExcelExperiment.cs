@@ -265,8 +265,9 @@ namespace WMAExcel
             double timeOfs = 0;
             trialCount = inp.Trials.Count;
 
-            foreach (var t in inp.Trials)
+            for(int tidx = 0; tidx < trialCount; tidx++)
             {
+                var t = inp.Trials[tidx];
                 t.Populate();
                 for (int i = 0; i < seqList.Count; i++)
                 {
@@ -279,7 +280,7 @@ namespace WMAExcel
                         nx = "";
                     sch.ScheduleEvent(t, nm, ref timeOfs, nx);
                 }
-                playList.EndTrial("", timeOfs, t);
+                playList.EndTrial($"trial {tidx}", timeOfs, t);
             }
             return true;
         }
