@@ -801,29 +801,30 @@ void fragment() {
 
     private void SetCurrentSection(PlayItem itm)
     {
-
+        int time = GetOnSetTime();
         if (string.Compare(itm.text, "S1", true) == 0)
         {
-            result.s1_onsetTime = GetOnSetTime();
+            result.s1_onsetTime = time;
         }
         else if (string.Compare(itm.text, "S2", true) == 0)
         {
-            result.s2_onsetTime = GetOnSetTime();
+            result.s2_onsetTime = time;
         }
         else if (string.Compare(itm.text, "S3", true) == 0)
         {
-            result.s3_onsetTime = GetOnSetTime();
+            result.s3_onsetTime = time;
         }
         else if (string.Compare(itm.text, "S4", true)==0)
         {
             s4start = Time.GetTicksMsec();
-            result.s4_onsetTime = (int)(s4start - timeOfExperimentStart);
+            time = (int)(s4start - timeOfExperimentStart);
+            result.s4_onsetTime = time;
         }
         else if (string.Compare(itm.text, "Aft", true) == 0)
         {
-            result.feedback_onsetTime = GetOnSetTime();
+            result.feedback_onsetTime = time;
         }
-
+        result.OnSetTime($"{itm.text}_onsetime", time);
 
         currentSection = itm;
         currentSectionEndMs = itm.durationMs < 0.0
@@ -1103,6 +1104,7 @@ void fragment() {
         // record Reaction Time  between response event and time t1 taken immediately after s4 render command is sent;
         result.responseTimeMs = (int)(Time.GetTicksMsec() - s4start); // Time.curr
         result.response_onsetTime = (int)(Time.GetTicksMsec() - timeOfExperimentStart);
+        result.OnSetTime("response", result.response_onsetTime);
     }
 
     public void TogglePause()
@@ -1189,6 +1191,7 @@ void fragment() {
         {
             result.responseTimeMs = (int)(Time.GetTicksMsec() - s4start);
             result.response_onsetTime = (int)(Time.GetTicksMsec() - timeOfExperimentStart);
+            result.OnSetTime("response", result.response_onsetTime);
         }
     }
 

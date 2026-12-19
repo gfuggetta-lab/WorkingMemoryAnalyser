@@ -49,6 +49,9 @@ namespace WMAData
 
         public int isRuinedTrial;
 
+        public Dictionary<string, int> onsets = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        public List<string> onsetOrder = new List<string>();
+
         public void Reset()
         {
             observedDataResponseRecord = -1;
@@ -64,6 +67,15 @@ namespace WMAData
 
             TMS_onsetTime = -1;
             isRuinedTrial = 0;
+
+            onsetOrder.Clear();
+            onsets.Clear();
+        }
+    
+        public void OnSetTime(string name, int time)
+        {
+            onsetOrder.Add(name);
+            onsets[name] = time;
         }
     }
 

@@ -61,7 +61,6 @@ namespace WMAExcel
             //AppendLine("Correct_feedback_colour:\t", FormatColor(cfg.Correct_feedback_colour));
             AppendLine();
 
-            AppendLine();
             AppendField("Experiment");
             AppendField("Date");
             AppendField("Start_Time");
