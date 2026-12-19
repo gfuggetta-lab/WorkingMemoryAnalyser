@@ -365,6 +365,7 @@ namespace WMAExcel
                     var lvl = evInp.levels[lidx];
                     int totalVtx = lvl.VertCount;
                     double offsetAngle = 0.0;
+                    double offsetAngle = GetAngleRadFromVtxCount(totalVtx);
                     
                     double radius = DegToCmSize(Convert.ToDouble(lvl.EccentriciyDeg));
 

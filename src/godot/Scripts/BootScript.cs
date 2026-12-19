@@ -472,6 +472,7 @@ public partial class BootScript : Node2D
         ,Rect2 viewrectPx
         ,double offsetXPx
         ,double offsetYPx
+        ,double angleOfsRad
     )
     {
         Vector2 res = centerPx;
@@ -493,12 +494,12 @@ public partial class BootScript : Node2D
         if ((pos == PlayItemPos.Center) || (pos == PlayItemPos.Other))
             return res;
 
-        float cospi = (float)((double)distancePx * Math.Cos(Math.PI / 4.0));
-        float sinpi = (float)((double)distancePx * Math.Sin(Math.PI / 4.0));
+        float cospi = (float)((double)distancePx * Math.Cos(Math.PI / 4.0 + angleOfsRad));
+        float sinpi = (float)((double)distancePx * Math.Sin(Math.PI / 4.0 + angleOfsRad));
         switch (pos)
         {
             case PlayItemPos.OneOfCount:
-                double diff = (double)posVal * (Math.PI * 2 / (double)posCount);
+                double diff = (double)posVal * (Math.PI * 2 / (double)posCount) + angleOfsRad;
                 res.X -= (float)((double)distancePx * Math.Cos(Math.PI / 4.0 + diff));
                 res.Y -= (float)((double)distancePx * Math.Sin(Math.PI / 4.0 + diff));
                 break;
@@ -934,11 +935,13 @@ void fragment() {
                     continue;
                 }
             }
+            log($"RAD offset: {itm.angleOfsRad}; count={itm.posCount}");
 
             var pos = GetPos(itm.pos, cpos, itm.posDistanceCm * cmToPix, itm.posOther, itm.posCount
                 , viewrect
                 , itm.posOffsetXCm * cmToPix
-                , itm.posOffsetYCm * cmToPix);
+                , itm.posOffsetYCm * cmToPix
+                , itm.angleOfsRad);
             Node2D node = null;
             switch (itm.itemType)
             {
