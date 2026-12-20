@@ -662,23 +662,31 @@ void fragment() {
                     log($">>> prep for marker: {itm.markerValue}");
                     await notifier.PrepForMarker(itm.markerValue);
                     break;
-                case PlayItemType.NotifyS1:
-                    await notifier.MarkerS1(itm.markerValue);
+                
+                case PlayItemType.NotifyPrepForMarkerByCond:
+                    string fdCode = itm.text;
+                    if (itm.markerByCond == null)
+                    {
+                        log($">>> unable to prep marker by cond for feedback '{fdCode}', because it's undefined");
+                        break;
+                    }
+                    int condMrk = 0;
+                    var tr = GetTrialResponse(fdCode);
+                    var inpCnd = PlayItemCond.Ommission; // PlayItemCond
+                    if (tr != null)
+                    {
+                        if (tr.isCorrectFinal) inpCnd = PlayItemCond.Correct;
+                        else inpCnd = PlayItemCond.Incorrect;
+                    }
+                    if (!itm.markerByCond.TryGetValue(inpCnd, out condMrk))
+                    {
+                        log($">>> marker for the condition: {inpCnd} is not specified of '{fdCode}'");
+                        condMrk = 0;
+                    }
+                    log($">>> prep marker by cond for feedback '{fdCode}': {condMrk}");
+                    await notifier.PrepForMarker(condMrk);
                     break;
-                case PlayItemType.NotifyS2:
-                    await notifier.MarkerS2(itm.markerValue);
-                    break;
-                case PlayItemType.NotifyS3:
-                    await notifier.MarkerS3(itm.markerValue);
-                    break;
-                case PlayItemType.NotifyS4:
-                    await notifier.MarkerS4(itm.markerValue);
-                    break;
-                case PlayItemType.NotifyFeedbackCorrect:
-                case PlayItemType.NotifyFeedbackIncorrect:
-                    bool isCorr = itm.itemType == PlayItemType.NotifyFeedbackCorrect;
-                    await notifier.Feedback(isCorr);
-                    break;
+
             }
         }
 
