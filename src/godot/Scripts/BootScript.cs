@@ -1200,31 +1200,19 @@ void fragment() {
         }
 
         bool isCorrect = pendingKeys.IsCorrect(inputName);
-        
-        AddTrialResponseResult(new WMAResponseResults
+
+        if (isWaitingResponse)
         {
-            name = inputName,
-            isCorrect = isCorrect,
-            SectCode = pendingKeys.ResponseSect,
-            FeedbackCode = pendingKeys.FeedbackSect
-        });
+            responseResults.Add(new WMAResponseResults
+            {
+                name = inputName,
+                isCorrect = isCorrect,
+                SectCode = pendingKeys.ResponseSect,
+                FeedbackCode = pendingKeys.FeedbackSect
+            });
+        };
         SetResponse(isCorrect ? ResponseButton.Correct : ResponseButton.Incorrect, pendingKeys.ResponseSect);
         
-    }
-
-    private void AddTrialResponseResult(WMAResponseResults responseResult)
-    {
-        if (!isWaitingResponse)
-            return;
-
-        bool isFirstResponse = responseResults.Count == 0;
-        responseResults.Add(responseResult);
-
-        if (isFirstResponse)
-        {
-            result.responseTimeMs = (int)(Time.GetTicksMsec() - s4start);
-            result.response_onsetTime = (int)(Time.GetTicksMsec() - timeOfExperimentStart);
-        }
     }
 
     private static bool TryGetInputName(InputEvent ev, out string inputName)

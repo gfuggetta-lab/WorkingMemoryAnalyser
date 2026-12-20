@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using WMAData;
 
 namespace godot.Scripts
 {
@@ -48,5 +49,8 @@ namespace godot.Scripts
         public bool isCorrect;
         public string SectCode;
         public string FeedbackCode;
+
+        public ResponseButton buttonGiven = ResponseButton.NotGiven;
+        public bool isCorrectFinal;
     }
 }
