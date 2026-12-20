@@ -751,22 +751,24 @@ void fragment() {
                     break;
 
                 case PlayItemType.CheckResponse:
-                    log($"checking response: {trialResponse}"); 
                     currentCond = PlayItemCond.Incorrect;
                     bool isCorr = false;
                     
                     result.observedDataResponseRecord = -1;
                     result.observedDataCorrectResponseRecord = -1;
 
-                    if (trialResponse != ResponseButton.NotGiven)
+                    ResponseButton resp = GetTrialResponse(itm.text);
+                    log($"checking response for: '{itm.text}'; response: {resp}");
+
+                    if (resp != ResponseButton.NotGiven)
                     {
-                        if (trialResponse == ResponseButton.Correct)
+                        if (resp == ResponseButton.Correct)
                             isCorr = true;
-                        else if (trialResponse == ResponseButton.Incorrect)
+                        else if (resp == ResponseButton.Incorrect)
                             isCorr = false;
                         else if (examData is IExperimentCheckResponse chk) 
                         {
-                            chk.ProcessResponse(trialResponse, curTrialIdx, out isCorr);
+                            chk.ProcessResponse(resp, curTrialIdx, out isCorr);
                         }
                             // todo:
                             // exam.ProcessResponse(trialResponse, curTrial, out result.observedDataResponseRecord, out isCorr);
@@ -780,7 +782,7 @@ void fragment() {
                         if (examData.UseOmission())
                             currentCond = PlayItemCond.Ommission;
                     }
-                    log($"is correct response: {currentCond}");
+                    log($"result condition: {currentCond}");
                     break;
 
                 case PlayItemType.WaitForMouse:
@@ -1169,7 +1171,7 @@ void fragment() {
             return;
         }
 
-        log($"Trial key: '{inputName}'");
+        log($"Trial key: '{inputName}' for feedback: '{pendingKeys.FeedbackSect}' by '{pendingKeys.CausedBy}'");
         if (!pendingKeys.IsResponse(inputName))
         {
             log("unexpected key");
@@ -1308,7 +1310,21 @@ void fragment() {
         {
             CheckByTrialKeys(ev);
         }
+    }
 
-
+    public ResponseButton GetTrialResponse(string feedbackName)
+    {
+        if (!string.IsNullOrWhiteSpace(feedbackName))
+        { 
+            foreach (var r in responseResults)
+                if (string.Compare(r.FeedbackCode, feedbackName, true)==0)
+                {
+                    if (r.isCorrect)
+                        return ResponseButton.Correct;
+                    else
+                        return ResponseButton.Incorrect;
+                }
+        }
+        return trialResponse;
     }
 }
