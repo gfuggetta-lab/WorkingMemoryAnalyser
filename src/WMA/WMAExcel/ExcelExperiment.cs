@@ -453,11 +453,10 @@ namespace WMAExcel
                 }
 
                 var sctStart = dst.StartSection(evName, timeOfs, duration);
-                int.TryParse(evTr.Marker, out sctStart.markerValue);
 
                 if (wantResponse)
                 {
-                    var r = dst.ReadResponse(timeOfs, duration);
+                    var r = dst.ReadResponse(timeOfs, duration, evName);
                     r.responseKeys = CsvKeysToArray(evInp.allowed_keys_to_respond);
                     r.correctKeys = CsvKeysToArray(evTr.Correct_response);
                     //evInp.allowed_keys_to_respond
@@ -475,13 +474,18 @@ namespace WMAExcel
 
                 if (isFeedback)
                 {
-                    dst.CheckResponse(timeOfs);
+                    // the code of feedback
+                    var fdb = dst.CheckResponse(timeOfs, evName);
+
                     // Schedule "C" portion for 3 times
                     foreach (var cnd in itcnd)
                         ScheduleEventObjects(trial, "C", CInp, CTr, false, timeOfs, duration, cnd);
                 }
                 else
+                {
+                    int.TryParse(evTr.Marker, out sctStart.markerValue);
                     ScheduleEventObjects(trial, "C", CInp, CTr, false, timeOfs, duration);
+                }
 
                 ScheduleEventObjects(trial, evName, evInp, evTr, isFeedback, timeOfs, duration);
 

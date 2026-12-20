@@ -287,6 +287,13 @@ namespace WMAData
             return itm;
         }
 
+        public static PlayItem ReadResponse(this PlayList list, double ofsMs, double duration, string code)
+        {
+            var itm = list.ReadResponse(ofsMs, duration);
+            itm.text = code;
+            return itm;
+        }
+
         public static PlayItem ReadResponse(this PlayList list, double ofsMs, double duration)
         {
             var itm = list.Add(ofsMs);
@@ -295,6 +302,12 @@ namespace WMAData
             return itm;
         }
 
+        public static PlayItem CheckResponse(this PlayList list, double ofsMs, string feedbackCode)
+        {
+            var itm = list.CheckResponse(ofsMs);
+            itm.text = feedbackCode;
+            return itm;
+        }
 
         public static PlayItem CheckResponse(this PlayList list, double ofsMs)
         {
