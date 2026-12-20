@@ -68,6 +68,9 @@ namespace WMAData
         // assigned at the time of .ReadReponse.
         public string[] correctKeys;
 
+        public string feedBackSectCode;
+        public string respondingToCode; // the secion to which we try to respond to
+
         // the message to be logged
         public string logMessage;
 

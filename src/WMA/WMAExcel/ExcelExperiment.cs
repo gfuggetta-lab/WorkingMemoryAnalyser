@@ -460,6 +460,17 @@ namespace WMAExcel
                     var r = dst.ReadResponse(timeOfs, duration);
                     r.responseKeys = CsvKeysToArray(evInp.allowed_keys_to_respond);
                     r.correctKeys = CsvKeysToArray(evTr.Correct_response);
+                    //evInp.allowed_keys_to_respond
+
+                    foreach(var ev in inp.Events.Values)
+                    {
+                        if (string.Compare(ev.link_to_response,evName, true)==0)
+                        {
+                            r.feedBackSectCode = ev.Name;
+                            break;
+                        }
+                    }
+                    r.respondingToCode = evInp.link_to_stimulus;
                 }
 
                 if (isFeedback)
