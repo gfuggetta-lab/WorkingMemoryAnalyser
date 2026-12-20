@@ -50,6 +50,11 @@ namespace WMAExcel
             foreach(var sect in trarr)
             {
                 responseSections.Add($"{sect}_onsetime");
+                if (sect.StartsWith("R", StringComparison.OrdinalIgnoreCase))
+                {
+                    responseSections.Add($"{sect}_response_timems");
+                    responseSections.Add($"{sect}_response_onsettime");
+                }
             }
 
 
