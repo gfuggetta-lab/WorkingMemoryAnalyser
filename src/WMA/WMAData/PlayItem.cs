@@ -58,6 +58,7 @@ namespace WMAData
 
         // for NotifySx PlayItemType, the marker to send to the notifier
         public int markerValue;
+        public Dictionary<PlayItemCond, int> markerByCond = null;
 
         // the list of keys that are excepted to be recieved
         // null or empty array - means, response keys are not implemented on the "per trial" state
@@ -129,8 +130,13 @@ namespace WMAData
         NotifyS3,
         NotifyS4,
         NotifyPrepForMarker,
+        NotifyPrepForMarkerByCond,
+
         NotifyFeedbackCorrect,
         NotifyFeedbackIncorrect,
+        NotifyFeedbackOmit,
+        // a conditional ui notifier
+        NotifyCondUI, 
     }
 
     public enum PlayItemCond

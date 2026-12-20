@@ -579,6 +579,34 @@ namespace WMAExcel
                 cl = cl.Substring(0, i);
             return cl.Trim();
         }
+
+
+
+        // m is either csv separated or a single number, like: "254255250" or "254255250"
+        // (because it looks like "254,255,250" in excel)
+        //
+        public static string[] StringToMarkers(string m)
+        {
+            int j = m.IndexOf(",");
+            if (j < 0)
+            {
+                if (m.Length <= 3)
+                    return new string[1] { m };
+
+                List<string> parts = new List<string>();
+                int i = 0;
+                while (i < m.Length)
+                {
+                    int l = Math.Min(m.Length - i, 3);
+                    parts.Add(m.Substring(i, l));
+                    i += 3;
+                }
+                return parts.ToArray(); 
+            }
+            return m.Split(new string[] { ",", " " }, StringSplitOptions.RemoveEmptyEntries);
+
+        }
+
     }
 
 }

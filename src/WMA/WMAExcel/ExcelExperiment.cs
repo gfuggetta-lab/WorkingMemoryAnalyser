@@ -356,6 +356,14 @@ namespace WMAExcel
                 PlayItemCond.Incorrect, 
                 PlayItemCond.Ommission 
             };
+
+            static readonly PlayItemType[] notifyAct = new PlayItemType[]
+            {      
+                PlayItemType.NotifyFeedbackCorrect,
+                PlayItemType.NotifyFeedbackIncorrect,
+                PlayItemType.NotifyFeedbackOmit
+            };
+
             private void ScheduleEventObjects(
                 ExcelTrialRow trial,
                 string evName,
@@ -497,13 +505,46 @@ namespace WMAExcel
                     // the code of feedback
                     var fdb = dst.CheckResponse(timeOfs, evName);
 
+                    List<int> cndMarkers = new List<int>(itcnd.Length);
+                    int defCondMarker = 0;
+                    string m = evTr.Marker;
+                    string[] mrks = Utils.StringToMarkers(m);
+
+                    foreach(var mstr in mrks)
+                    {
+                        if (int.TryParse(mstr, out var mint))
+                        {
+                            cndMarkers.Add(mint);
+                            if (mrks.Length == 1)
+                                defCondMarker = mint;
+                        }
+                        else
+                            cndMarkers.Add(0);
+                    }
+                    while (cndMarkers.Count < itcnd.Length)
+                        cndMarkers.Add(defCondMarker);
+
                     // Schedule "C" portion for 3 times
+                    int idx = 0;
                     foreach (var cnd in itcnd)
+                    {
+                        var markerByCond = dst.AddNotify(timeOfs, notifyAct[idx], cndMarkers[idx]);
+                        markerByCond.cond = cnd;
+                        markerByCond.text = evName; // the name of the feedback that must be checked
                         ScheduleEventObjects(trial, "C", CInp, CTr, false, timeOfs, duration, cnd);
+                        idx++;
+                    }
                 }
                 else
                 {
                     int.TryParse(evTr.Marker, out sctStart.markerValue);
+
+                    if (sctStart.markerValue > 255)
+                    {
+                        log.LogInformation($"...marker value: {sctStart.markerValue}");
+                    }
+
+
                     ScheduleEventObjects(trial, "C", CInp, CTr, false, timeOfs, duration);
                 }
 

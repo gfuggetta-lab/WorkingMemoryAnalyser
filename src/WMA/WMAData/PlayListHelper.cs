@@ -376,6 +376,8 @@ namespace WMAData
             int prepMs)
         {
             PlayList notifiers = new PlayList();
+            Dictionary<string, PlayItem> cnd = new Dictionary<string, PlayItem>(StringComparer.OrdinalIgnoreCase);
+            Dictionary<PlayItem, bool> excludeFromNotifier = new Dictionary<PlayItem, bool>();
             foreach (var itm in list.items)
             {
                 if (itm.markerValue == 0) 
@@ -387,6 +389,36 @@ namespace WMAData
                 // this markerValue is only used below
                 box.markerValue = itm.markerValue;
                 box.cond = itm.cond;
+
+                if (((itm.itemType == PlayItemType.NotifyFeedbackCorrect)
+                    || (itm.itemType == PlayItemType.NotifyFeedbackIncorrect)
+                    || (itm.itemType == PlayItemType.NotifyFeedbackOmit))
+                    && !string.IsNullOrEmpty(itm.text))
+                {
+                    excludeFromNotifier[box] = true;
+                    string fbCode = itm.text;
+                    if (!cnd.TryGetValue(fbCode, out var prepCond))
+                    {
+                        prepCond = notifiers.AddNotify(itm.startMs, PlayItemType.NotifyPrepForMarkerByCond, 0);
+                        prepCond.markerByCond = new Dictionary<PlayItemCond, int>();
+                        prepCond.text = fbCode;
+                        cnd[fbCode] = prepCond;
+                    }
+                    switch (itm.itemType)
+                    {
+                        case PlayItemType.NotifyFeedbackCorrect:
+                            prepCond.markerByCond[PlayItemCond.Correct] = itm.markerValue;
+                            break;
+                        case PlayItemType.NotifyFeedbackIncorrect:
+                            prepCond.markerByCond[PlayItemCond.Incorrect] = itm.markerValue;
+                            break;
+                        case PlayItemType.NotifyFeedbackOmit:
+                            prepCond.markerByCond[PlayItemCond.Ommission] = itm.markerValue;
+                            break;
+                    }
+
+                }
+
             }
             if (notifiers.items.Count == 0)
                 // nothing is using any marker?
@@ -404,8 +436,16 @@ namespace WMAData
                 prepTime -= prepMs;
                 prepTime = Math.Max(prepTime, 0);
                 prepTime = Math.Max(prevUITime + 1, prepTime);
-                notifiers.AddNotify(prepTime, PlayItemType.NotifyPrepForMarker, ui.markerValue);
-                ui.markerValue = 0; // removing the marker value, just in case
+
+                if (ui.itemType == PlayItemType.NotifyPrepForMarkerByCond)
+                {
+                    ui.startMs = prepTime;
+                }
+                else if (!excludeFromNotifier.ContainsKey(ui))
+                {
+                    notifiers.AddNotify(prepTime, PlayItemType.NotifyPrepForMarker, ui.markerValue);
+                    ui.markerValue = 0; // removing the marker value, just in case
+                }
                 prevUITime = ui.startMs;
             }
 
