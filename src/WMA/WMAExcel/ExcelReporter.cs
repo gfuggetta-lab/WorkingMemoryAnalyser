@@ -52,8 +52,14 @@ namespace WMAExcel
                 responseSections.Add($"{sect}_onsetime");
                 if (sect.StartsWith("R", StringComparison.OrdinalIgnoreCase))
                 {
-                    responseSections.Add($"{sect}_response_timems");
+                    //responseSections.Add($"{sect}_response_timems");
                     responseSections.Add($"{sect}_response_onsettime");
+                }
+                else if (sect.StartsWith("FB", StringComparison.OrdinalIgnoreCase))
+                {
+                    //responseSections.Add($"{sect}_response_timems");
+                    responseSections.Add($"{sect}_response");
+                    responseSections.Add($"{sect}_Accuracy");
                 }
             }
 
@@ -93,14 +99,14 @@ namespace WMAExcel
             {
                 AppendField(responseSections[i]);
             }
-            AppendField("response_onsettime");
+            //AppendField("response_onsettime");
             AppendField("user_paused_the_trial");
 
-            AppendField("response");
-            AppendField("Accuracy");
+            // AppendField("response");
+            // AppendField("Accuracy");
 
-            AppendField("RT_ms");
-            AppendField("RT_ms_minus_constant_error");
+            // AppendField("RT_ms");
+            // AppendField("RT_ms_minus_constant_error");
             AppendLine();
         }
 
@@ -156,18 +162,18 @@ namespace WMAExcel
                     v = -1;
                 AppendField(v);
             }
-            AppendField(res.response_onsetTime); // response_onsetTime
+            //AppendField(res.response_onsetTime); // response_onsetTime
             AppendField(res.isRuinedTrial); // user_paused_the_trial
 
-            AppendField(res.observedDataResponseRecord); // response 
-            AppendField(res.observedDataCorrectResponseRecord); // Accuracy
+            // AppendField(res.observedDataResponseRecord); // response 
+            // AppendField(res.observedDataCorrectResponseRecord); // Accuracy
 
-            AppendField(res.responseTimeMs); // RT_ms
-            // RT_ms_minus_constant_error
-            if (res.observedDataResponseRecord < 0)  // RT_ms_minus_constant_error
-                AppendField(-1);
-            else
-                AppendField(res.responseTimeMs - constant_error_time);
+            // AppendField(res.responseTimeMs); // RT_ms
+            // // RT_ms_minus_constant_error
+            // if (res.observedDataResponseRecord < 0)  // RT_ms_minus_constant_error
+            //     AppendField(-1);
+            // else
+            //     AppendField(res.responseTimeMs - constant_error_time);
 
 
 

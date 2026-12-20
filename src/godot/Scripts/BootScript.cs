@@ -10,9 +10,10 @@ using System.Threading.Tasks;
 using WMAData;
 using WMAExcel;
 using WMAFiles;
+using static godot.GodotUtils;
 //using ConfigFile = WMAFiles.ConfigFile;
 using static godot.WMAUtils;
-using static godot.GodotUtils;
+using static Godot.HttpRequest;
 
 public partial class BootScript : Node2D
 {
@@ -757,17 +758,30 @@ void fragment() {
                     result.observedDataResponseRecord = -1;
                     result.observedDataCorrectResponseRecord = -1;
 
-                    ResponseButton resp = GetTrialResponse(itm.text);
-                    log($"checking response for: '{itm.text}'; response: {resp}");
+                    string fbCode = itm.text;
+
+                    ResponseButton resp = GetTrialResponse(fbCode);
+                    log($"checking response for: '{fbCode}'; response: {resp}");
 
                     if (resp != ResponseButton.NotGiven)
                     {
                         if (resp == ResponseButton.Correct)
-                            isCorr = true;
-                        else if (resp == ResponseButton.Incorrect)
-                            isCorr = false;
-                        else if (examData is IExperimentCheckResponse chk) 
                         {
+                            isCorr = true;
+                            result.observedDataResponseRecord = 1;
+                        }
+                        else if (resp == ResponseButton.Incorrect)
+                        {
+                            isCorr = false;
+                            result.observedDataResponseRecord = 0;
+                        }
+                        else if (examData is IExperimentCheckResponse chk)
+                        {
+                            if (resp == ResponseButton.LeftButton)
+                                result.observedDataResponseRecord = 0;
+                            else if (resp == ResponseButton.RightButton)
+                                result.observedDataResponseRecord = 1;
+
                             chk.ProcessResponse(resp, curTrialIdx, out isCorr);
                         }
                             // todo:
@@ -782,6 +796,13 @@ void fragment() {
                         if (examData.UseOmission())
                             currentCond = PlayItemCond.Ommission;
                     }
+
+                    if (!string.IsNullOrWhiteSpace(fbCode))
+                    {
+                        result.OnSetTime($"{fbCode}_response", result.observedDataResponseRecord);
+                        result.OnSetTime($"{fbCode}_Accuracy", result.observedDataCorrectResponseRecord);
+                    }
+
                     log($"result condition: {currentCond}");
                     break;
 
@@ -1112,8 +1133,8 @@ void fragment() {
 
         if (!string.IsNullOrWhiteSpace(responseSectName))
         {
-            result.OnSetTime($"{responseSectName}_timems", result.responseTimeMs);
-            result.OnSetTime($"{responseSectName}_onsettime", result.response_onsetTime);
+            result.OnSetTime($"{responseSectName}_response_timems", result.responseTimeMs);
+            result.OnSetTime($"{responseSectName}_response_onsettime", result.response_onsetTime);
         }
     }
 
