@@ -781,12 +781,6 @@ void fragment() {
                             currentCond = PlayItemCond.Incorrect;
                     }
 
-                    if (!string.IsNullOrWhiteSpace(fbCode))
-                    {
-                        result.OnSetTime($"{fbCode}_response", result.observedDataResponseRecord);
-                        result.OnSetTime($"{fbCode}_Accuracy", result.observedDataCorrectResponseRecord);
-                    }
-
                     log($"result condition: {currentCond}");
                     break;
 
@@ -1160,6 +1154,13 @@ void fragment() {
         result.observedDataCorrectResponseRecord = isCorr ? 1 : 0;
 
         respRecord.isCorrectFinal = isCorr;
+
+        string fbCode = pendingKeys.FeedbackSect;
+        if (!string.IsNullOrWhiteSpace(fbCode))
+        {
+            result.OnSetTime($"{fbCode}_response", result.observedDataResponseRecord);
+            result.OnSetTime($"{fbCode}_Accuracy", result.observedDataCorrectResponseRecord);
+        }
     }
 
     public void TogglePause()
