@@ -905,6 +905,9 @@ void fragment() {
     {
         WMAResponseKeys rk = new WMAResponseKeys();
         rk.SetResponse(itm.responseKeys, itm.correctKeys);
+        rk.FeedbackSect = itm.feedBackSectCode;
+        rk.CausedBy = itm.respondingToCode;
+        rk.ResponseSect = itm.text;
         pendingKeys = rk;
     }
 
@@ -1092,7 +1095,7 @@ void fragment() {
     }
 
 
-    private void SetResponse(ResponseButton resp)
+    private void SetResponse(ResponseButton resp, string responseSectName)
     {
         if (!isWaitingResponse) return;
 
@@ -1104,6 +1107,12 @@ void fragment() {
         // record Reaction Time  between response event and time t1 taken immediately after s4 render command is sent;
         result.responseTimeMs = (int)(Time.GetTicksMsec() - s4start); // Time.curr
         result.response_onsetTime = (int)(Time.GetTicksMsec() - timeOfExperimentStart);
+
+        if (!string.IsNullOrWhiteSpace(responseSectName))
+        {
+            result.OnSetTime($"{responseSectName}_timems", result.responseTimeMs);
+            result.OnSetTime($"{responseSectName}_onsettime", result.response_onsetTime);
+        }
     }
 
     public void TogglePause()
@@ -1133,12 +1142,12 @@ void fragment() {
         if (ev.IsActionPressed(RightResponse))
         {
             log($"input: ({ToStr(ev)}) right (global) is pressed");
-            SetResponse(ResponseButton.RightButton);
+            SetResponse(ResponseButton.RightButton, "");
         }
         else if (ev.IsActionPressed(LeftResponse))
         {
             log($"input: ({ToStr(ev)}) left (global) is pressed");
-            SetResponse(ResponseButton.LeftButton);
+            SetResponse(ResponseButton.LeftButton, "");
         }
         else
         {
@@ -1172,9 +1181,11 @@ void fragment() {
         AddTrialResponseResult(new WMAResponseResults
         {
             name = inputName,
-            isCorrect = isCorrect
+            isCorrect = isCorrect,
+            SectCode = pendingKeys.ResponseSect,
+            FeedbackCode = pendingKeys.FeedbackSect
         });
-        SetResponse(isCorrect ? ResponseButton.Correct : ResponseButton.Incorrect);
+        SetResponse(isCorrect ? ResponseButton.Correct : ResponseButton.Incorrect, pendingKeys.ResponseSect);
         
     }
 

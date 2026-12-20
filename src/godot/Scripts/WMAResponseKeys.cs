@@ -10,6 +10,13 @@ namespace godot.Scripts
     {
         public HashSet<string> resp = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         public HashSet<string> corr = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        // the response section name
+        public string ResponseSect;
+        // The section to which we're trying to repsond to
+        public string CausedBy; 
+        // The section code where the result would be shown
+        public string FeedbackSect;
         public void SetResponse(string[] responseKeys, string[] correctKeys)
         {
             foreach (var t in responseKeys)
@@ -39,5 +46,7 @@ namespace godot.Scripts
     {
         public string name;
         public bool isCorrect;
+        public string SectCode;
+        public string FeedbackCode;
     }
 }
