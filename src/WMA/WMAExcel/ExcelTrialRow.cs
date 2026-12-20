@@ -24,6 +24,8 @@ namespace WMAExcel
         // Condition_2 is recorded as conditions[2], etc
         public Dictionary<int, string> conditions = null;
 
+        public int PauseMessageIdx = -1;
+
         public void Populate()
         {
             objects = new List<ExcelTrialObject>();
@@ -66,6 +68,14 @@ namespace WMAExcel
                 if (HasEventData(ev))
                     events.Add(ev);
             }
+
+            if (!data.TryGetValue("pause_message", out var PauseMessageStr))
+            {
+                data.TryGetValue("pausemessage", out PauseMessageStr);
+            }
+            if (!int.TryParse(PauseMessageStr, out PauseMessageIdx))
+                PauseMessageIdx = -1;
+
         }
 
         private bool TryPopulateCondition(string columnName, string value)

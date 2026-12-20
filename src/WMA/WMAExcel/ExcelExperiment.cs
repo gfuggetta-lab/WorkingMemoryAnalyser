@@ -269,6 +269,26 @@ namespace WMAExcel
             {
                 var t = inp.Trials[tidx];
                 t.Populate();
+
+                if (t.PauseMessageIdx >= 0)
+                {
+                    if (!cfg.Messages.TryGetValue(t.PauseMessageIdx, out var msgstr))
+                        msgstr = $"Message {t.PauseMessageIdx}";
+
+                    if (!string.IsNullOrWhiteSpace(msgstr))
+                    {
+                        var txt = playList.AddText(msgstr, "Arial.ttf", ColorFloat.White, timeOfs, 0.001)
+                            .SetPos(PlayItemPos.Center, 0);
+                        txt.fontSizePx = (int)Math.Round(2.0 * (display.widthPx / display.widthCm) * (57.0 / 57.0));
+                    }
+
+                    if (t.PauseMessageIdx == 0)
+                        playList.WaitMouse(timeOfs);
+                    else
+                        playList.WaitInput(timeOfs);
+                    timeOfs += 0.001;
+                }
+
                 playList.StartTrial($"trial {tidx}", timeOfs);
                 for (int i = 0; i < seqList.Count; i++)
                 {
