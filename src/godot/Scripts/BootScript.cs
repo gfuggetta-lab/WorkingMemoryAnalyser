@@ -760,41 +760,25 @@ void fragment() {
 
                     string fbCode = itm.text;
 
-                    ResponseButton resp = GetTrialResponse(fbCode);
-                    log($"checking response for: '{fbCode}'; response: {resp}");
+                    var resKey = GetTrialResponse(fbCode);
+                    if (resKey != null)
+                        log($"checking response for: '{fbCode}'; response: not given");
+                    else
+                        log($"checking response for: '{fbCode}'; response: {resKey.buttonGiven}");
 
-                    if (resp != ResponseButton.NotGiven)
+                    if (resKey != null)
                     {
-                        if (resp == ResponseButton.Correct)
-                        {
-                            isCorr = true;
-                            result.observedDataResponseRecord = 1;
-                        }
-                        else if (resp == ResponseButton.Incorrect)
-                        {
-                            isCorr = false;
-                            result.observedDataResponseRecord = 0;
-                        }
-                        else if (examData is IExperimentCheckResponse chk)
-                        {
-                            if (resp == ResponseButton.LeftButton)
-                                result.observedDataResponseRecord = 0;
-                            else if (resp == ResponseButton.RightButton)
-                                result.observedDataResponseRecord = 1;
-
-                            chk.ProcessResponse(resp, curTrialIdx, out isCorr);
-                        }
-                            // todo:
-                            // exam.ProcessResponse(trialResponse, curTrial, out result.observedDataResponseRecord, out isCorr);
-
-                        result.observedDataCorrectResponseRecord = isCorr ? 1 : 0;
-                        if (isCorr)
+                        if (resKey.isCorrectFinal)
                             currentCond = PlayItemCond.Correct;
+                        else
+                            currentCond = PlayItemCond.Incorrect;
                     }
                     else
                     {
                         if (examData.UseOmission())
                             currentCond = PlayItemCond.Ommission;
+                        else
+                            currentCond = PlayItemCond.Incorrect;
                     }
 
                     if (!string.IsNullOrWhiteSpace(fbCode))
@@ -1121,30 +1105,61 @@ void fragment() {
     {
         if (!isWaitingResponse) return;
 
-        responseResults.Add(new WMAResponseResults
+        log($"response: {resp}");
+        trialResponse = resp;
+        isWaitingResponse = false;
+
+
+
+        // record Reaction Time  between response event and time t1 taken immediately after s4 render command is sent;
+        result.observedDataResponseRecord = -1;
+        result.observedDataCorrectResponseRecord = -1;
+
+        result.responseTimeMs = (int)(Time.GetTicksMsec() - s4start); // Time.curr
+        result.response_onsetTime = (int)(Time.GetTicksMsec() - timeOfExperimentStart);
+
+        var respRecord = new WMAResponseResults
         {
             //name = inputName,
             //isCorrect = isCorrect,
             buttonGiven = resp,
             SectCode = pendingKeys.ResponseSect,
             FeedbackCode = pendingKeys.FeedbackSect
-        });
+        };
+        responseResults.Add(respRecord);
 
-
-        log($"response: {resp}");
-        trialResponse = resp;
-        isWaitingResponse = false;
-
-
-        // record Reaction Time  between response event and time t1 taken immediately after s4 render command is sent;
-        result.responseTimeMs = (int)(Time.GetTicksMsec() - s4start); // Time.curr
-        result.response_onsetTime = (int)(Time.GetTicksMsec() - timeOfExperimentStart);
 
         if (!string.IsNullOrWhiteSpace(responseSectName))
         {
             result.OnSetTime($"{responseSectName}_response_timems", result.responseTimeMs);
             result.OnSetTime($"{responseSectName}_response_onsettime", result.response_onsetTime);
         }
+
+        bool isCorr = false;
+
+        if (resp == ResponseButton.Correct)
+        {
+            isCorr = true;
+            result.observedDataResponseRecord = 1;
+        }
+        else if (resp == ResponseButton.Incorrect)
+        {
+            isCorr = false;
+            result.observedDataResponseRecord = 0;
+        }
+        else if (examData is IExperimentCheckResponse chk)
+        {
+            if (resp == ResponseButton.LeftButton)
+                result.observedDataResponseRecord = 0;
+            else if (resp == ResponseButton.RightButton)
+                result.observedDataResponseRecord = 1;
+
+            chk.ProcessResponse(resp, curTrialIdx, out isCorr);
+        }
+
+        result.observedDataCorrectResponseRecord = isCorr ? 1 : 0;
+
+        respRecord.isCorrectFinal = isCorr;
     }
 
     public void TogglePause()
@@ -1208,20 +1223,11 @@ void fragment() {
             return;
         }
 
-        bool isCorrect = pendingKeys.IsCorrect(inputName);
+        bool isCorrKey = pendingKeys.IsCorrect(inputName);
 
-        // if (isWaitingResponse)
-        // {
-        //     responseResults.Add(new WMAResponseResults
-        //     {
-        //         //name = inputName,
-        //         isCorrect = isCorrect,
-        //         SectCode = pendingKeys.ResponseSect,
-        //         FeedbackCode = pendingKeys.FeedbackSect
-        //     });
-        // };
+
         SetResponse(
-            isCorrect ? ResponseButton.Correct : ResponseButton.Incorrect, 
+            isCorrKey ? ResponseButton.Correct : ResponseButton.Incorrect, 
             pendingKeys.ResponseSect, 
             pendingKeys.FeedbackSect);
         
@@ -1333,19 +1339,13 @@ void fragment() {
         }
     }
 
-    public ResponseButton GetTrialResponse(string feedbackName)
+    public WMAResponseResults GetTrialResponse(string feedbackName)
     {
-        if (!string.IsNullOrWhiteSpace(feedbackName))
-        { 
-            foreach (var r in responseResults)
-                if (string.Compare(r.FeedbackCode, feedbackName, true)==0)
-                {
-                    if (r.isCorrect)
-                        return ResponseButton.Correct;
-                    else
-                        return ResponseButton.Incorrect;
-                }
-        }
-        return trialResponse;
+        foreach (var r in responseResults)
+            if (string.Compare(r.FeedbackCode, feedbackName, true)==0)
+            {
+                return r;
+            }
+        return null;
     }
 }
