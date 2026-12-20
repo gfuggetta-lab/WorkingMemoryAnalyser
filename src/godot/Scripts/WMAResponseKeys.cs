@@ -45,7 +45,7 @@ namespace godot.Scripts
 
     public class WMAResponseResults
     {
-        public string name;
+        //public string name;
         public bool isCorrect;
         public string SectCode;
         public string FeedbackCode;

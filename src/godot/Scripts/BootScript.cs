@@ -721,7 +721,7 @@ void fragment() {
 
                     // resetting the measurement time
                     result.Reset();
-
+                    responseResults.Clear();
                     break;
 
                 case PlayItemType.TrialEnd:
@@ -968,7 +968,6 @@ void fragment() {
                     {
                         log("waiting for response");
                         pendingKeys = null;
-                        responseResults.Clear();
                     }
                     isWaitingResponse = true;
                     trialResponse = ResponseButton.NotGiven;
@@ -1118,9 +1117,19 @@ void fragment() {
     }
 
 
-    private void SetResponse(ResponseButton resp, string responseSectName)
+    private void SetResponse(ResponseButton resp, string responseSectName, string feedbackCode = "")
     {
         if (!isWaitingResponse) return;
+
+        responseResults.Add(new WMAResponseResults
+        {
+            //name = inputName,
+            //isCorrect = isCorrect,
+            buttonGiven = resp,
+            SectCode = pendingKeys.ResponseSect,
+            FeedbackCode = pendingKeys.FeedbackSect
+        });
+
 
         log($"response: {resp}");
         trialResponse = resp;
@@ -1201,17 +1210,20 @@ void fragment() {
 
         bool isCorrect = pendingKeys.IsCorrect(inputName);
 
-        if (isWaitingResponse)
-        {
-            responseResults.Add(new WMAResponseResults
-            {
-                name = inputName,
-                isCorrect = isCorrect,
-                SectCode = pendingKeys.ResponseSect,
-                FeedbackCode = pendingKeys.FeedbackSect
-            });
-        };
-        SetResponse(isCorrect ? ResponseButton.Correct : ResponseButton.Incorrect, pendingKeys.ResponseSect);
+        // if (isWaitingResponse)
+        // {
+        //     responseResults.Add(new WMAResponseResults
+        //     {
+        //         //name = inputName,
+        //         isCorrect = isCorrect,
+        //         SectCode = pendingKeys.ResponseSect,
+        //         FeedbackCode = pendingKeys.FeedbackSect
+        //     });
+        // };
+        SetResponse(
+            isCorrect ? ResponseButton.Correct : ResponseButton.Incorrect, 
+            pendingKeys.ResponseSect, 
+            pendingKeys.FeedbackSect);
         
     }
 
