@@ -761,7 +761,7 @@ void fragment() {
                     string fbCode = itm.text;
 
                     var resKey = GetTrialResponse(fbCode);
-                    if (resKey != null)
+                    if (resKey == null)
                         log($"checking response for: '{fbCode}'; response: not given");
                     else
                         log($"checking response for: '{fbCode}'; response: {resKey.buttonGiven}");
