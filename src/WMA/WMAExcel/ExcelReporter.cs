@@ -83,11 +83,19 @@ namespace WMAExcel
             {
                 AppendField(Utils.ColumnNameNormalize(trialColumns[i]));
             }
+
             for (int i = 0; i < responseSections.Count; i++)
             {
                 AppendField(responseSections[i]);
             }
             AppendField("response_onsettime");
+            AppendField("user_paused_the_trial");
+
+            AppendField("response");
+            AppendField("Accuracy");
+
+            AppendField("RT_ms");
+            AppendField("RT_ms_minus_constant_error");
             AppendLine();
         }
 
@@ -143,28 +151,19 @@ namespace WMAExcel
                     v = -1;
                 AppendField(v);
             }
-            AppendField(res.response_onsetTime);
-            //AppendField("response_onsettime");
+            AppendField(res.response_onsetTime); // response_onsetTime
+            AppendField(res.isRuinedTrial); // user_paused_the_trial
 
-            AppendField(res.observedDataResponseRecord);
-            AppendField(res.observedDataCorrectResponseRecord);
-            AppendField(res.responseTimeMs);
+            AppendField(res.observedDataResponseRecord); // response 
+            AppendField(res.observedDataCorrectResponseRecord); // Accuracy
 
+            AppendField(res.responseTimeMs); // RT_ms
             // RT_ms_minus_constant_error
-            if (res.observedDataResponseRecord < 0)
+            if (res.observedDataResponseRecord < 0)  // RT_ms_minus_constant_error
                 AppendField(-1);
             else
                 AppendField(res.responseTimeMs - constant_error_time);
 
-            // AppendField(res.s1_onsetTime);
-            // AppendField(res.s2_onsetTime);
-            // AppendField(res.s3_onsetTime);
-            // AppendField(res.TMS_onsetTime);
-            // AppendField(res.s4_onsetTime);
-            
-            // AppendField(res.feedback_onsetTime);
-            // AppendField(res.blank_onsetTime);
-            AppendField(res.isRuinedTrial);
 
 
             text.AppendLine();
