@@ -32,7 +32,7 @@ namespace WMAExcel
         public int observerNo;
 
         List<string> trialColumns = new List<string>();
-
+        List<string> responseSections = new List<string>();
         public ExcelReporter(ExcelConfig cfg, ExcelInputData inputData)
         {
             // The "configuration file" and the selected "InputData_X" sheet
@@ -45,6 +45,13 @@ namespace WMAExcel
             {
                 trialColumns.AddRange(trials.TrialDataNames);
             }
+            string tr = trials.Sequence_of_Events_of_a_trial;
+            string[] trarr = tr.Split(new string[] { ",", " " }, StringSplitOptions.RemoveEmptyEntries);
+            foreach(var sect in trarr)
+            {
+                responseSections.Add($"{sect}_onsetime");
+            }
+
 
             int.TryParse(cfg.RT_constant_error_ms, out constant_error_time);
 
@@ -76,6 +83,11 @@ namespace WMAExcel
             {
                 AppendField(Utils.ColumnNameNormalize(trialColumns[i]));
             }
+            for (int i = 0; i < responseSections.Count; i++)
+            {
+                AppendField(responseSections[i]);
+            }
+            AppendField("response_onsettime");
             AppendLine();
         }
 
@@ -109,8 +121,9 @@ namespace WMAExcel
             AppendField(handedness);
             AppendField(displayType);
             AppendField(observerNo);
+            AppendField(""); // session_no
 
-            
+
             int wt = endTrialData.dataList.Count;
             wt = Math.Min(wt, trialColumns.Count);
             for (int i = 0; i < wt; i++)
@@ -123,6 +136,15 @@ namespace WMAExcel
                 AppendField("");
                 wt++;
             }
+            for (int i = 0; i < responseSections.Count; i++)
+            {
+                string n = responseSections[i];
+                if (!res.onsets.TryGetValue(n, out var v))
+                    v = -1;
+                AppendField(v);
+            }
+            AppendField(res.response_onsetTime);
+            //AppendField("response_onsettime");
 
             AppendField(res.observedDataResponseRecord);
             AppendField(res.observedDataCorrectResponseRecord);
@@ -139,7 +161,7 @@ namespace WMAExcel
             // AppendField(res.s3_onsetTime);
             // AppendField(res.TMS_onsetTime);
             // AppendField(res.s4_onsetTime);
-            // AppendField(res.response_onsetTime);
+            
             // AppendField(res.feedback_onsetTime);
             // AppendField(res.blank_onsetTime);
             AppendField(res.isRuinedTrial);
