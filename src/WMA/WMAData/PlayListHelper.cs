@@ -380,6 +380,11 @@ namespace WMAData
             Dictionary<PlayItem, bool> excludeFromNotifier = new Dictionary<PlayItem, bool>();
             foreach (var itm in list.items)
             {
+                // The list contains all trials, thus on the new trial, the conditions search
+                // starts from scratch
+                if (itm.itemType == PlayItemType.TrialStart)
+                    cnd.Clear();
+
                 if (itm.markerValue == 0) 
                     continue;
                 var box = notifiers.AddBar(defNotify.sizeCm, defNotify.sizeCm, 0, ColorFloat.White, itm.startMs, defNotify.durationMs);

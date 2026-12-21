@@ -217,7 +217,7 @@ public partial class BootScript : Node2D
 
         if (needUI)
         {
-            log($"adding notifier preparation instructions");
+            log($"adding notifier preparation instructions. from: {playList.items.Count}");
             var triggerConfig = new NotifierUIConfig
             {
                 durationMs = ExperimentShared.Settings.TriggerDurationMs,
@@ -227,6 +227,7 @@ public partial class BootScript : Node2D
             };
             playList.AddOffsetMarkers(ExperimentShared.Settings.OffsetTimeMarker);
             playList.AddNotfierUI(triggerConfig, ExperimentShared.Settings.PreparationTimeMs);
+            log($"done adding notifier preparation instructions: {playList.items.Count}");
         }
 
 
