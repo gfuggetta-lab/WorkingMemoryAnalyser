@@ -55,7 +55,7 @@ namespace LufaUSB
             Logger?.Invoke(s);
         }
 
-        public async Task StartTrial(CancellationToken cancel)
+        public async Task StartExperiment(CancellationToken cancel)
         {
             await write($"X", cancel);
             await write($"D I 0 {dead_time_photodiode_ms}", cancel);
@@ -170,7 +170,7 @@ namespace LufaUSB
 
         public async Task Ping(CancellationToken cancel)
         {
-            await StartTrial(cancel);
+            await StartExperiment(cancel);
             await write($"M 0 I {PhotodiodeInput} 1 P 1", cancel, 10);
             await write($"M 1 I {PhotodiodeInput} 0 P 200", cancel, 10000);
         }
