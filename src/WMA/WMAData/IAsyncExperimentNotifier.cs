@@ -10,11 +10,6 @@ namespace WMAData
     public interface IAsyncExperimentNotifier
     {
         Task StartTrial(CancellationToken cancel);
-        Task MarkerS1(int marker, CancellationToken cancel);
-        Task MarkerS2(int marker, CancellationToken cancel);
-        Task MarkerS3(int marker, CancellationToken cancel);
-        Task MarkerS4(int marker, CancellationToken cancel);
-        Task Feedback(bool isCorrect, CancellationToken cancel);
         Task PrepForMarker(int marker, CancellationToken cancel);
     }
 
