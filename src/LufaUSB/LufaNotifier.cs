@@ -7,18 +7,29 @@ using WMAData;
 
 namespace LufaUSB
 {
-    public class LufaNotifier : IAsyncExperimentNotifier, IAsyncTestConn, IDisposable
+    public class LufaNotifier : IAsyncExperimentNotifier, IAsyncTestConn, IDisposable, IExperiementNotifierLufaData
     {
         public const int TimeOutMs = 5;
+        public const int MIN_CHANNEL = 0;
+        public const int MAX_CHANNEL = 3;
 
         BlockSerialAsync serial;
 
         public Action<string> Logger;
 
         public bool logResponse = false;
-        public string dead_time_photodiode_ms = "100";
-        public string dead_time_button_ms = "100";
+        public string dead_time0_photodiode_ms = "100";
+        public string dead_time1_photodiode_ms = "100";
+        public string dead_time2_button_ms = "100";
+        public string dead_time3_button_ms = "100";
         public int PhotodiodeInput = 0;  //input bit number of photodiode
+
+        public string[] fallraise = new string[] { 
+            "0", // falling
+            "0", // falling
+            "0", // falling
+            "0"  // falling
+        };
 
         public virtual void Dispose()
         {
@@ -58,16 +69,21 @@ namespace LufaUSB
         public async Task StartExperiment(CancellationToken cancel)
         {
             await write($"X", cancel);
-            await write($"D I 0 {dead_time_photodiode_ms}", cancel);
-            await write($"D I 1 {dead_time_photodiode_ms}", cancel);
-            await write($"D I 2 {dead_time_button_ms}", cancel);
-            await write($"D I 3 {dead_time_button_ms}", cancel);
+            await write($"D I 0 {dead_time0_photodiode_ms}", cancel);
+            await write($"D I 1 {dead_time1_photodiode_ms}", cancel);
+            await write($"D I 2 {dead_time2_button_ms}", cancel);
+            await write($"D I 3 {dead_time3_button_ms}", cancel);
         }
 
         public async Task PrepForMarker(int marker, CancellationToken cancel)
         {
-            await write($"M 1 I {PhotodiodeInput} 0 P {marker}", cancel);
-            await write($"M 1 I {PhotodiodeInput} 0 O 0 0 1 5", cancel);
+            if ((PhotodiodeInput < 0) || (PhotodiodeInput > MAX_CHANNEL))
+                return;
+            int ch = PhotodiodeInput;
+            string fr = fallraise[ch];
+
+            await write($"M 1 I {ch} {fr} P {marker}", cancel);
+            await write($"M 1 I {ch} {fr} O 0 0 1 5", cancel);
         }
         public async Task MarkerS1(int marker, CancellationToken cancel)
         {
@@ -173,6 +189,24 @@ namespace LufaUSB
             await StartExperiment(cancel);
             await write($"M 0 I {PhotodiodeInput} 1 P 1", cancel, 10);
             await write($"M 1 I {PhotodiodeInput} 0 P 200", cancel, 10000);
+        }
+
+        // The configuration is applied only with StartExperiment call
+        public void SetLufaData(LufaConfig cfg)
+        {
+            dead_time0_photodiode_ms = cfg.Ch0DeadMs.ToString();
+            dead_time1_photodiode_ms = cfg.Ch1DeadMs.ToString();
+            dead_time2_button_ms = cfg.Ch2DeadMs.ToString();
+            dead_time3_button_ms = cfg.Ch3DeadMs.ToString();
+            fallraise[0] = FallRaise(cfg.Ch0IsRising);
+            fallraise[1] = FallRaise(cfg.Ch1IsRising);
+            fallraise[2] = FallRaise(cfg.Ch2IsRising);
+            fallraise[3] = FallRaise(cfg.Ch3IsRising);
+        }
+
+        public static string FallRaise(bool isRising)
+        {
+            return isRising ? "1" : "0";
         }
 
     }
