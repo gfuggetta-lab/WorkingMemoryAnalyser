@@ -141,6 +141,10 @@ namespace WMAFiles
         public ColorFloat whiteCol = new ColorFloat { r = 1.0, g = 1.0, b = 1.0 };
         public ColorFloat fontCol = new ColorFloat { r = 1.0, g = 1.0, b = 1.0 };
         public ColorFloat fontColStim = new ColorFloat { r = 1.0, g = 1.0, b = 1.0 };
+
+
+        public int Correct_Marker = 254;
+        public int Incorrect_Marker = 255;
         
 
         // above all others!
@@ -512,6 +516,7 @@ namespace WMAFiles
 
                 res = dst.AddNotify(ofsTime, PlayItemType.NotifyFeedbackCorrect);
                 res.cond = PlayItemCond.Correct;
+                res.markerValue = Correct_Marker;
 
 
                 // The incorrect feedback
@@ -530,6 +535,7 @@ namespace WMAFiles
 
                 res = dst.AddNotify(ofsTime, PlayItemType.NotifyFeedbackIncorrect);
                 res.cond = PlayItemCond.Incorrect;
+                res.markerValue = Incorrect_Marker;
             }
 
             ofsTime += duration;

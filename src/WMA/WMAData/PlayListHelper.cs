@@ -392,11 +392,12 @@ namespace WMAData
 
                 if (((itm.itemType == PlayItemType.NotifyFeedbackCorrect)
                     || (itm.itemType == PlayItemType.NotifyFeedbackIncorrect)
-                    || (itm.itemType == PlayItemType.NotifyFeedbackOmit))
-                    && !string.IsNullOrEmpty(itm.text))
+                    || (itm.itemType == PlayItemType.NotifyFeedbackOmit)))
                 {
                     excludeFromNotifier[box] = true;
                     string fbCode = itm.text;
+                    if (fbCode == null) fbCode = "";
+
                     if (!cnd.TryGetValue(fbCode, out var prepCond))
                     {
                         prepCond = notifiers.AddNotify(itm.startMs, PlayItemType.NotifyPrepForMarkerByCond, 0);
