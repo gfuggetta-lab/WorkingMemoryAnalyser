@@ -1138,12 +1138,13 @@ void fragment() {
 
         var respRecord = new WMAResponseResults
         {
-            //name = inputName,
-            //isCorrect = isCorrect,
-            buttonGiven = resp,
-            SectCode = pendingKeys.ResponseSect,
-            FeedbackCode = pendingKeys.FeedbackSect
+            buttonGiven = resp
         };
+        if (pendingKeys != null)
+        {
+            respRecord.SectCode = pendingKeys.ResponseSect;
+            respRecord.FeedbackCode = pendingKeys.FeedbackSect;
+        }
         responseResults.Add(respRecord);
 
 
@@ -1179,9 +1180,9 @@ void fragment() {
 
         respRecord.isCorrectFinal = isCorr;
 
-        string fbCode = pendingKeys.FeedbackSect;
-        if (!string.IsNullOrWhiteSpace(fbCode))
+        if (!string.IsNullOrWhiteSpace(respRecord.FeedbackCode))
         {
+            string fbCode = respRecord.FeedbackCode;
             result.OnSetTime($"{fbCode}_response", result.observedDataResponseRecord);
             result.OnSetTime($"{fbCode}_Accuracy", result.observedDataCorrectResponseRecord);
         }
@@ -1366,6 +1367,8 @@ void fragment() {
 
     public WMAResponseResults GetTrialResponse(string feedbackName)
     {
+        if (feedbackName == null)
+            feedbackName = "";
         foreach (var r in responseResults)
             if (string.Compare(r.FeedbackCode, feedbackName, true)==0)
             {

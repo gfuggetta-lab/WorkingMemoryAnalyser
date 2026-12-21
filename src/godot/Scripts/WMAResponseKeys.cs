@@ -47,8 +47,8 @@ namespace godot.Scripts
     {
         //public string name;
         public bool isCorrect;
-        public string SectCode;
-        public string FeedbackCode;
+        public string SectCode = "";
+        public string FeedbackCode = "";
 
         public ResponseButton buttonGiven = ResponseButton.NotGiven;
         public bool isCorrectFinal;
