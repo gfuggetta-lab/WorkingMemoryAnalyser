@@ -245,6 +245,25 @@ public partial class BootScript : Node2D
         if (ExperimentShared.data != null)
             report.SetExperiment(ExperimentShared.data);
 
+
+        // configuring
+        if ((examData is IExperimentDataLufa examLufa)
+            && (notifier is IExperiementNotifierLufaData notifierLufa))
+        {
+            var cfg = examLufa.GetLufaData();
+            if (cfg != null)
+            {
+                log("Assigning Lufa config");
+                notifierLufa.SetLufaData(cfg);
+            }
+            else
+                log("No Lufa config");
+        }
+
+        log("initializing notifier");
+        await notifier.StartExperiment();
+        log("notifier initialized");
+
         // todo: implement report writing!
         // report.SetConfig(exam);
 
