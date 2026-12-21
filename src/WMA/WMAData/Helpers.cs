@@ -12,9 +12,9 @@ namespace WMAData
 
 
         #region Async Experiment Notifier helpers
-        public static Task StartTrial(this IAsyncExperimentNotifier nt)
+        public static Task StartExperiment(this IAsyncExperimentNotifier nt)
         {
-            return nt.StartTrial(CancellationToken.None);
+            return nt.StartExperiment(CancellationToken.None);
         }
 
         public static Task PrepForMarker(this IAsyncExperimentNotifier nt, int marker)

@@ -9,7 +9,7 @@ namespace WMAData
     // The async interface for the flow notifier.
     public interface IAsyncExperimentNotifier
     {
-        Task StartTrial(CancellationToken cancel);
+        Task StartExperiment(CancellationToken cancel);
         Task PrepForMarker(int marker, CancellationToken cancel);
     }
 

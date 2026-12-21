@@ -14,7 +14,7 @@ namespace WMAData
             return WantUI;
         }
 
-        public Task StartTrial(CancellationToken cancel)
+        public Task StartExperiment(CancellationToken cancel)
         {
             return Task.CompletedTask;
         }

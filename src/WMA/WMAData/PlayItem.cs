@@ -124,11 +124,6 @@ namespace WMAData
         WaitForInput, // key or mouse click
 
         // Used for IAsyncExperimentNotifier
-        NotifyStart,
-        NotifyS1,
-        NotifyS2,
-        NotifyS3,
-        NotifyS4,
         NotifyPrepForMarker,
         NotifyPrepForMarkerByCond,
 
