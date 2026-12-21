@@ -654,10 +654,7 @@ void fragment() {
 
             switch (itm.itemType)
             {
-                case PlayItemType.NotifyStart:
-                    log(">>> sending start trial");
-                    await notifier.StartTrial();
-                    break;
+
                 case PlayItemType.NotifyPrepForMarker:
                     log($">>> prep for marker: {itm.markerValue}");
                     await notifier.PrepForMarker(itm.markerValue);

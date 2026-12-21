@@ -11,7 +11,7 @@ namespace godot.Scripts
 {
     public class LoggingNotifier : IAsyncExperimentNotifier
     {
-        public Task StartTrial(CancellationToken cancel)
+        public Task StartExperiment(CancellationToken cancel)
         {
             log($"NOTIFIER: Start Trial");
             return Task.CompletedTask;
