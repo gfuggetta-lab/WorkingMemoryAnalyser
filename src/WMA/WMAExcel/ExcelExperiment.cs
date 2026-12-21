@@ -10,7 +10,7 @@ using NPOI.Util;
 
 namespace WMAExcel
 {
-    public class ExcelExperiment : IExperimentData, IExperimentDataSetLog
+    public class ExcelExperiment : IExperimentData, IExperimentDataSetLog, IExperimentDataLufa
     {
         public ILogger log;
         public ExcelConfig cfg = null;
@@ -678,5 +678,45 @@ namespace WMAExcel
             return new ExcelReporter(cfg, inp);
         }
 
+        public static bool IsRising(string s)
+        {
+            return string.Compare(s, "rising", true) == 0;
+        }
+
+        public static int GetDeadMs(string s, int def)
+        {
+            if (!int.TryParse(s, out var res))
+                return def;
+            return res;
+        }
+        public LufaConfig GetLufaData()
+        {
+            LufaConfig lufa = new LufaConfig();
+            cfg.LUFA_USB_CDC_Interrupt.TryGetValue(0, out var l0);
+            cfg.LUFA_USB_CDC_Interrupt.TryGetValue(0, out var l1);
+            cfg.LUFA_USB_CDC_Interrupt.TryGetValue(0, out var l2);
+            cfg.LUFA_USB_CDC_Interrupt.TryGetValue(0, out var l3);
+            if (l0 != null)
+            {
+                lufa.Ch0IsRising = IsRising(l0.mode);
+                lufa.Ch0DeadMs = GetDeadMs(l0.dead_ms, lufa.Ch0DeadMs);
+            }
+            if (l1 != null)
+            {
+                lufa.Ch1IsRising = IsRising(l1.mode);
+                lufa.Ch1DeadMs = GetDeadMs(l1.dead_ms, lufa.Ch1DeadMs);
+            }
+            if (l2 != null)
+            {
+                lufa.Ch2IsRising = IsRising(l2.mode);
+                lufa.Ch2DeadMs = GetDeadMs(l2.dead_ms, lufa.Ch2DeadMs);
+            }
+            if (l3 != null)
+            {
+                lufa.Ch3IsRising = IsRising(l3.mode);
+                lufa.Ch3DeadMs = GetDeadMs(l3.dead_ms, lufa.Ch3DeadMs);
+            }
+            return lufa;
+        }
     }
 }

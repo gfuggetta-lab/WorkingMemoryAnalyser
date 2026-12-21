@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace WMAData
 {
-    public class NothingNotifier : IAsyncExperimentNotifier, IUIAwareNotifier
+    public class NothingNotifier : IAsyncExperimentNotifier, IUIAwareNotifier, IExperiementNotifierLufaData
     {
         public bool WantUI = false;
         public bool isUIPrepNeeded()
@@ -45,6 +45,11 @@ namespace WMAData
         public Task Feedback(bool isCorrect, CancellationToken cancel)
         {
             return Task.CompletedTask;
+        }
+
+        public void SetLufaData(LufaConfig cfg)
+        {
+            // do nothing. It's here just for the test
         }
     }
 }
